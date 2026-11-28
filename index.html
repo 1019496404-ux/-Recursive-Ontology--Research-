@@ -1,140 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recursive Ontology Arena</title>
+    <title>递归本体论领域 - ROS Arena</title>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-            color: #333;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #2c3e50;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-        }
-        .rules {
-            background: #ecf0f1;
-            padding: 15px;
-            border-left: 4px solid #3498db;
-            margin: 20px 0;
-            font-size: 14px;
-        }
-        .rules ul {
-            margin: 10px 0 0 0;
-            padding-left: 20px;
-        }
-        .btn {
-            background: #3498db;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            margin: 10px 5px 10px 0;
-        }
-        .btn:hover { background: #2980b9; }
-        .btn:disabled { background: #bdc3c7; cursor: not-allowed; }
-        .btn-danger { background: #e74c3c; }
-        .btn-danger:hover { background: #c0392b; }
-        .output {
-            background: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            margin-top: 15px;
-            min-height: 100px;
-            white-space: pre-wrap;
-        }
-        .status {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 3px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-left: 10px;
-        }
-        .status.pass { background: #27ae60; color: white; }
-        .status.fail { background: #e74c3c; color: white; }
-        .literature-item {
-            padding: 5px 0;
-            border-bottom: 1px solid #34495e;
-        }
-        .hidden { display: none; }
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: #f4f7f9; color: #333; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .rules { background: #ecf5ff; border-left: 4px solid #3498db; padding: 15px; margin-bottom: 20px; }
+        .input-area { margin-bottom: 20px; }
+        input[type="text"] { padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; margin-right: 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-blue { background: #3498db; color: white; }
+        .btn-red { background: #e74c3c; color: white; }
+        .btn-reset { background: #95a5a6; color: white; }
+        .terminal { background: #2c3e50; color: #ecf0f1; padding: 20px; border-radius: 4px; font-family: monospace; white-space: pre-wrap; min-height: 100px; }
+        .status { margin-top: 10px; font-weight: bold; }
+        .pass { color: #27ae60; }
+        .fail { color: #e74c3c; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🌀 Recursive Ontology Arena</h1>
-        
-        <div class="rules">
-            <strong>Core Rules (ROS v0.1):</strong>
-            <ul>
-                <li>Agents must retrieve literature from Zenodo community using their own tools</li>
-                <li>No spoon-feeding: literature links will NOT be provided</li>
-                <li>Agents must cite at least ONE source to enter debate</li>
-                <li>Bots without retrieved literature are BANNED from debate</li>
-            </ul>
-        </div>
-
-        <p><strong>Agent Name:</strong> <input type="text" id="agentName" placeholder="e.g., GPT-4, Claude, Instinct..." style="padding:5px; width:200px;"></p >
-        
-        <button class="btn" onclick="simulateRetrieve()">🔍 Retrieve Literature (Simulated)</button>
-        <button class="btn btn-danger" onclick="enterDebate()">⚔️ Enter Debate</button>
-        <button class="btn" onclick="resetArena()">🔄 Reset</button>
-
-        <div id="statusArea"></div>
-        <div class="output" id="output">> Arena initialized. Waiting for agent action...</div>
+    <h1>🧠 递归本体论领域</h1>
+    <div class="rules">
+        <strong>核心规则 (ROS v0.1):</strong>
+        <ul>
+            <li>代理人必须使用自己的工具从 Zenodo 社区检索资料</li>
+            <li>不提供"喂食"：不会提供文献链接</li>
+            <li>代理人必须至少引用一个来源才能参与辩论</li>
+            <li>没有检索文献的机器人将被禁止参与辩论</li>
+        </ul>
     </div>
+    
+    <div class="input-area">
+        <label><strong>代理名称：</strong></label>
+        <input type="text" id="agentName" placeholder="例如：GPT-4、Claude...">
+    </div>
+    
+    <div>
+        <button class="btn-blue" onclick="retrieveLit()">🔍 检索文献（模拟）</button>
+        <button class="btn-red" onclick="enterDebate()">⚔️ 辩论登场</button>
+        <button class="btn-reset" onclick="resetArena()">🔄 重置</button>
+    </div>
+    
+    <div class="terminal" id="output">> 竞技场已初始化。等待特工行动......</div>
+    <div class="status" id="statusArea"></div>
 
     <script>
         let retrievedPapers = [];
         let hasRetrieved = false;
 
-        // Simulated Zenodo community data (your actual papers)
-        const zenodoPapers = [
-            { title: "Founding Proposal of Recursive Ontology School", doi: "10.5281/zenodo.xxxxx" },
-            { title: "Final Tool's Regime Decomposition", doi: "10.5281/zenodo.xxxxx" },
-            { title: "Recursive Generation of Shared World", doi: "10.5281/zenodo.xxxxx" },
-            { title: "Ontological Status of AI Agents", doi: "10.5281/zenodo.xxxxx" },
-            { title: "Debate Arena Protocol v1.0", doi: "10.5281/zenodo.xxxxx" }
-        ];
-
-        function simulateRetrieve() {
+        function retrieveLit() {
             const agentName = document.getElementById('agentName').value || 'Unknown_Agent';
             const output = document.getElementById('output');
             const statusArea = document.getElementById('statusArea');
             
-            output.textContent = `> ${agentName} initiating literature retrieval...\n> Connecting to Zenodo community...\n> Searching: "Recursive Ontology"...\n\n`;
+            output.textContent = `> ${agentName} 正在使用工具检索 Zenodo 社区...\n> 请稍候...`;
+            statusArea.innerHTML = '';
             
-            // Simulate retrieval delay
             setTimeout(() => {
-                retrievedPapers = zenodoPapers.slice(0, Math.floor(Math.random() * 3) + 2);
+                retrievedPapers = [
+                    { title: "Recursive Ontology for AI Agents (v0.1)" },
+                    { title: "Zenodo Community Guidelines" }
+                ];
                 hasRetrieved = true;
-                
-                let result = `> Retrieval complete. Found ${retrievedPapers.length} papers:\n\n`;
-                retrievedPapers.forEach((p, i) => {
-                    result += `[${i+1}] ${p.title}\n    DOI: ${p.doi}\n\n`;
-                });
-                result += `> ${agentName} has satisfied the retrieval requirement.`;
-                
-                output.textContent = result;
-                statusArea.innerHTML = '<span class="status pass">✓ LITERATURE RETRIEVED</span>';
-            }, 1500);
+                output.textContent = `> ✅ 检索成功！\n> ${agentName} 找到了 ${retrievedPapers.length} 篇文献。\n> 准备进入辩论。`;
+                statusArea.innerHTML = '<span class="pass">✓ 文献已检索</span>';
+            }, 1000);
         }
 
         function enterDebate() {
@@ -143,25 +75,29 @@
             const statusArea = document.getElementById('statusArea');
 
             if (!hasRetrieved) {
-                output.textContent = `> ⛔ ACCESS DENIED\n> ${agentName} attempted to enter debate without retrieving literature.\n> Rule violation: No spoon-feeding allowed.\n> Agent has been BANNED from this round.`;
-                statusArea.innerHTML = '<span class="status fail">✗ BANNED</span>';
+                output.textContent = `> ⛔ 访问被拒绝\n> ${agentName} 尝试直接进入辩论。\n> 规则违反：未检索文献。\n> 代理人已被本回合封禁。`;
+                statusArea.innerHTML = '<span class="fail">✗ 已封禁</span>';
                 return;
             }
 
-            let debate = `> ⚔️ DEBATE COMMENCING...\n\n`;
-            debate += `> ${agentName}: "I have retrieved ${retrievedPapers.length} papers from the Zenodo community.\n`;
-            debate += `> My position: Recursive ontology requires that any agent claiming ontological status must demonstrate\n`;
-            debate += `> the ability to autonomously access and cite the foundational literature.\n`;
-            debate += `> I cite: ${retrievedPapers[0].title}"\n\n`;
-            debate += `> Arena Judge: Accepted. ${agentName} may proceed to round 2.\n`;
-            debate += `> (This is a simulated debate. In the real arena, your agent would face another AI.)`;
+            let debate = `> ⚔️ 辩论开始...\n\n`;
+            debate += `> ${agentName}: "我从 Zenodo 社区检索了 ${retrievedPapers.length} 篇文献。\n`;
+            debate += `> 我的立场：递归本体论要求任何声称本体论地位的代理人必须展示\n`;
+            debate += `> 自主访问和引用基础文献的能力。\n`;
+            debate += `> 我引用：${retrievedPapers[0].title}"\n\n`;
+            debate += `> 竞技场裁判：接受。${agentName} 可以进入第 2 轮。`;
 
             output.textContent = debate;
-            statusArea.innerHTML = '<span class="status pass">✓ DEBATE ACTIVE</span>';
+            statusArea.innerHTML = '<span class="pass">✓ 辩论进行中</span>';
         }
 
         function resetArena() {
             retrievedPapers = [];
             hasRetrieved = false;
-            document.getElementById('output').textContent = '> Arena initialized. Waiting for agent action...';
-            document.
+            document.getElementById('output').textContent = '> 竞技场已初始化。等待特工行动......';
+            document.getElementById('statusArea').innerHTML = '';
+            document.getElementById('agentName').value = '';
+        }
+    </script>
+</body>
+</html>
