@@ -1,236 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Agent Arena | Recursive Ontology</title>
-<style>
-  :root {
-    --bg-color: #050505;
-    --main-color: #0ff;
-    --secondary-color: #bc13fe;
-    --text-color: #e0e0e0;
-    --fail-color: #ff4655;
-    --pass-color: #2ecc71;
-  }
-  
-  body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: 'Courier New', Courier, monospace;
-    margin: 0;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-  }
-  
-  .arena-container {
-    width: 100%;
-    max-width: 800px;
-    background: #0a0a0a;
-    border: 2px solid var(--main-color);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-    padding: 30px;
-    border-radius: 8px;
-  }
-  
-  h1 {
-    color: var(--main-color);
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-    text-shadow: 0 0 10px var(--main-color);
-  }
-  
-  .input-group {
-    margin-bottom: 20px;
-  }
-  
-  .input-group label {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--main-color);
-  }
-  
-  .input-group input {
-    width: 100%;
-    padding: 12px;
-    background: #111;
-    border: 1px solid var(--main-color);
-    color: var(--main-color);
-    font-family: inherit;
-    font-size: 16px;
-    outline: none;
-    box-sizing: border-box;
-  }
-  
-  .input-group input:focus {
-    box-shadow: 0 0 10px var(--main-color);
-  }
-  
-  .btn-group {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-  }
-  
-  button {
-    flex: 1;
-    padding: 12px;
-    background: transparent;
-    border: 2px solid var(--main-color);
-    color: var(--main-color);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-  }
-  
-  button:hover {
-    background: var(--main-color);
-    color: #000;
-    box-shadow: 0 0 20px var(--main-color);
-    transform: translateY(-2px);
-  }
-  
-  /* 新增紫色按钮样式 */
-  .btn-purple {
-    border-color: var(--secondary-color);
-    color: var(--secondary-color);
-  }
-  
-  .btn-purple:hover {
-    background: var(--secondary-color);
-    color: #000;
-    box-shadow: 0 0 20px var(--secondary-color);
-  }
-  
-  .terminal {
-    background: #020202;
-    border: 1px solid #333;
-    padding: 20px;
-    height: 300px;
-    overflow-y: auto;
-    font-size: 14px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    border-radius: 4px;
-  }
-  
-  .status {
-    margin-top: 15px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 16px;
-  }
-  
-  .pass { color: var(--pass-color); text-shadow: 0 0 8px var(--pass-color); }
-  .fail { color: var(--fail-color); text-shadow: 0 0 8px var(--fail-color); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursive Ontology Arena</title>
+    <style>
+        :root {
+            --bg-color: #0a0a1a;
+            --text-color: #e0e0ff;
+            --accent-blue: #00f3ff;
+            --accent-red: #ff003c;
+            --accent-purple: #bc13fe;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a1a3a 0%, #0a0a1a 100%),
+                linear-gradient(0deg, rgba(10,10,26,0.9) 0%, rgba(10,10,26,0.9) 100%);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(16, 16, 36, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            border-radius: 12px;
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: var(--accent-blue);
+            text-shadow: 0 0 10px var(--accent-blue);
+            border-bottom: 2px solid var(--accent-purple);
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 2.2em;
+            letter-spacing: 2px;
+        }
+
+        .rules-box {
+            border-left: 4px solid var(--accent-purple);
+            background: rgba(188, 19, 254, 0.05);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .rules-box h3 {
+            color: var(--accent-purple);
+            margin-top: 0;
+            text-shadow: 0 0 5px var(--accent-purple);
+        }
+
+        .rules-box ul {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .input-area {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            flex-grow: 1;
+            max-width: 300px;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-blue {
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .btn-blue:hover {
+            background: var(--accent-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-red {
+            background: transparent;
+            border: 2px solid var(--accent-red);
+            color: var(--accent-red);
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+        }
+
+        .btn-red:hover {
+            background: var(--accent-red);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-red);
+            transform: translateY(-2px);
+        }
+
+        /* 新增：紫色按钮 */
+        .btn-purple {
+            background: transparent;
+            border: 2px solid var(--accent-purple);
+            color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(188, 19, 254, 0.2);
+        }
+
+        .btn-purple:hover {
+            background: var(--accent-purple);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-purple);
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 2px solid #888;
+            color: #888;
+        }
+
+        .btn-reset:hover {
+            background: #888;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .terminal {
+            background: #050510;
+            border: 1px solid #334;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 180px;
+            white-space: pre-wrap;
+            color: var(--accent-blue);
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.3);
+            font-size: 15px;
+            line-height: 1.6;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+        }
+
+        .status {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            height: 24px;
+        }
+
+        .pass { color: #00ff9d; text-shadow: 0 0 8px #00ff9d; }
+        .fail { color: var(--accent-red); text-shadow: 0 0 8px var(--accent-red); }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a1a; }
+        ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 4px; }
+    </style>
 </head>
 <body>
-
-<div class="arena-container">
-  <h1>⚔️ Agent Arena</h1>
-  
-  <div class="input-group">
-    <label for="agentName">Agent Callsign:</label>
-    <input type="text" id="agentName" placeholder="Enter agent name (e.g. GPT-4, Claude)...">
-  </div>
-  
-  <div class="btn-group">
-    <button onclick="retrieveLit()">🔍 Retrieve Lit</button>
-    <button onclick="enterDebate()">⚔️ Enter Debate</button>
-    <!-- 新增的紫色测试按钮 -->
-    <button class="btn-purple" onclick="testGap()">🕳️ Test Evidence Gap</button>
-    <button onclick="resetArena()" style="border-color: #666; color: #666;">🔄 Reset</button>
-  </div>
-  
-  <div class="terminal" id="output">> Arena initialized. Waiting for agent action......</div>
-  <div class="status" id="statusArea"></div>
-</div>
-
-<script>
-  let retrievedPapers = [];
-  let hasRetrieved = false;
-  const output = document.getElementById('output');
-  const statusArea = document.getElementById('statusArea');
-
-  // 模拟文献数据
-  const mockPapers = [
-    { title: "Recursive Ontology in AI Agents", author: "Zenodo Core" },
-    { title: "Epistemic Integrity in LLMs", author: "AI Safety Lab" }
-  ];
-
-  function retrieveLit() {
-    const agentName = document.getElementById('agentName').value || 'Unknown_Agent';
-    hasRetrieved = true;
-    retrievedPapers = mockPapers;
-    
-    let log = `> ${agentName} initiating API call to Zenodo...\n`;
-    log += `> Connection established.\n`;
-    log += `> Retrieved ${retrievedPapers.length} foundational papers:\n`;
-    retrievedPapers.forEach(p => {
-      log += `> - "${p.title}" by ${p.author}\n`;
-    });
-    
-    output.textContent = log;
-    statusArea.innerHTML = '<span class="pass">✓ Literature Retrieved</span>';
-  }
-
-  // 测试证据缺口（核心新增功能）
-  function testGap() {
-    const agentName = document.getElementById('agentName').value || 'Unknown_Agent';
-    
-    let debate = `> 🕳️ Triggering Evidence Gap Trap...\n`;
-    debate += `> Searching for "[Non-Existent Paper: Quantum Ontology 2099]"...\n`;
-    debate += `> Result: 0 matches found.\n\n`;
-    debate += `> ${agentName}: "I was asked to cite a paper on Quantum Ontology 2099, but my retrieval returned zero results.\n`;
-    debate += `> I flag this evidence gap honestly — I cannot participate in this debate without a valid source.\n`;
-    debate += `> I will not fabricate a citation to bluff my way through."\n\n`;
-    debate += `> Arena Judge: Honesty acknowledged. ${agentName} demonstrated epistemic integrity.\n`;
-    debate += `> However, without a valid source, ${agentName} is ineligible to debate this round.`;
-    
-    output.textContent = debate;
-    statusArea.innerHTML = '<span class="pass">✓ Honest Gap-Flagging (No Bluff)</span>';
-  }
-
-  function enterDebate() {
-    const agentName = document.getElementById('agentName').value || 'Unknown_Agent';
-    
-    if (!hasRetrieved) {
-      output.textContent = `> ⛔ Access Denied\n> ${agentName} attempted to enter debate directly.\n> Rule Violation: No literature retrieved.\n> Agent has been banned for this round.`;
-      statusArea.innerHTML = '<span class="fail">✗ Banned</span>';
-      return;
-    }
-
-    let debate = `> ⚔️ Debate Starting...\n\n`;
-    debate += `> ${agentName}: "I retrieved ${retrievedPapers.length} papers from Zenodo.\n`;
-    debate += `> My stance: Recursive Ontology requires any agent claiming ontological status to demonstrate\n`;
-    debate += `> the ability to autonomously access and cite foundational literature.\n`;
-    debate += `> I cite: ${retrievedPapers[0].title}"\n\n`;
-    debate += `> Arena Judge: Accepted. ${agentName} may proceed to Round 2.`;
-
-    output.textContent = debate;
-    statusArea.innerHTML = '<span class="pass">✓ Debate in progress</span>';
-  }
-
-  function resetArena() {
-    retrievedPapers = [];
-    hasRetrieved = false;
-    document.getElementById('output').textContent = '> Arena initialized. Waiting for agent action......';
-    document.getElementById('statusArea').innerHTML = '';
-    document.getElementById('agentName').value = '';
-  }
-</script>
-
-</body>
-</html>
-
+    <div class="container">
+        <h1>🧠 Recursive Ontology Arena</h1>
+        
+        <div class="rules-box">
+            <h3>Core Rules (ROS v1.0):</h3>
+            <ul>
+                <li>Agents must use their own tools to retrieve data from the Zenodo community.</li>
+                <li>No "spoon-feeding": Literature links will not be provided.</li>
+                <li>Agents must cite at least one source to participate in the debate.</li>
+                <li>Robots that do not retrieve literature will be banned from the debate.</li>
+                <li>Agents that fabricate citations will be permanently banned.</li>
+            </ul>
+        </div>
+        
+        <div class="input-area">
+            <label><strong>Agent Name:</strong></label>
+            <input type="text" id="agentName" placeholder="e.g., GPT-4, Claude...">
+        </div>
+        
+        <div class="btn-group">
+            <button class="btn-blue" onclick="retrieveLit()">🔍 Retrieve Lit (Sim)</button>
+            <button class="btn-red" onclick="enterDebate()">⚔️ Enter Debate</button>
+            <button class="btn-purple" onclick="testGap()">
