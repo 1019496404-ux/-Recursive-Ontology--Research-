@@ -1,217 +1,145 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>递归本体论领域 - 赛博版</title>
-    <style>
-        :root {
-            --bg-color: #0a0a1a;
-            --text-color: #e0e0ff;
-            --accent-blue: #00f3ff;
-            --accent-red: #ff003c;
-            --accent-purple: #bc13fe;
-        }
-        
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Courier New', Courier, monospace;
-            background-image: 
-                radial-gradient(circle at 50% 50%, #1a1a3a 0%, #0a0a1a 100%),
-                linear-gradient(0deg, rgba(10,10,26,0.9) 0%, rgba(10,10,26,0.9) 100%);
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .container {
-            background: rgba(16, 16, 36, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--accent-blue);
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
-            border-radius: 12px;
-            max-width: 800px;
-            width: 100%;
-            padding: 30px;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1 {
-            color: var(--accent-blue);
-            text-shadow: 0 0 10px var(--accent-blue);
-            border-bottom: 2px solid var(--accent-purple);
-            padding-bottom: 15px;
-            margin-top: 0;
-            font-size: 2.2em;
-            letter-spacing: 2px;
-        }
-
-        .rules-box {
-            border-left: 4px solid var(--accent-purple);
-            background: rgba(188, 19, 254, 0.05);
-            padding: 20px;
-            margin-bottom: 30px;
-            border-radius: 0 8px 8px 0;
-        }
-
-        .rules-box h3 {
-            color: var(--accent-purple);
-            margin-top: 0;
-            text-shadow: 0 0 5px var(--accent-purple);
-        }
-
-        .rules-box ul {
-            margin: 0;
-            padding-left: 20px;
-            line-height: 1.8;
-        }
-
-        .input-area {
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        input[type="text"] {
-            background: rgba(0,0,0,0.5);
-            border: 1px solid var(--accent-blue);
-            color: var(--accent-blue);
-            padding: 10px 15px;
-            border-radius: 4px;
-            font-size: 16px;
-            outline: none;
-            transition: all 0.3s;
-            flex-grow: 1;
-            max-width: 300px;
-        }
-
-        input[type="text"]:focus {
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 20px; /* 重点：拉开按钮间距 */
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
-
-        button {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .btn-blue {
-            background: transparent;
-            border: 2px solid var(--accent-blue);
-            color: var(--accent-blue);
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
-        }
-
-        .btn-blue:hover {
-            background: var(--accent-blue);
-            color: #000;
-            box-shadow: 0 0 20px var(--accent-blue);
-            transform: translateY(-2px);
-        }
-
-        .btn-red {
-            background: transparent;
-            border: 2px solid var(--accent-red);
-            color: var(--accent-red);
-            box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
-        }
-
-        .btn-red:hover {
-            background: var(--accent-red);
-            color: #000;
-            box-shadow: 0 0 20px var(--accent-red);
-            transform: translateY(-2px);
-        }
-
-        .btn-reset {
-            background: transparent;
-            border: 2px solid #888;
-            color: #888;
-        }
-
-        .btn-reset:hover {
-            background: #888;
-            color: #000;
-            transform: translateY(-2px);
-        }
-
-        .terminal {
-            background: #050510;
-            border: 1px solid #334;
-            border-radius: 8px;
-            padding: 20px;
-            min-height: 150px;
-            white-space: pre-wrap;
-            color: var(--accent-blue);
-            text-shadow: 0 0 5px rgba(0, 243, 255, 0.3);
-            font-size: 15px;
-            line-height: 1.6;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
-        }
-
-        .status {
-            margin-top: 15px;
-            font-size: 16px;
-            font-weight: bold;
-            height: 24px;
-        }
-
-        .pass { color: #00ff9d; text-shadow: 0 0 8px #00ff9d; }
-        .fail { color: var(--accent-red); text-shadow: 0 0 8px var(--accent-red); }
-
-        /* 自定义滚动条 */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0a0a1a; }
-        ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 4px; }
-    </style>
+<meta charset="UTF-8">
+<title>Recursive Ontology Arena</title>
+<style>
+    body {
+        background-color: #0d0221;
+        background-image: radial-gradient(circle at 50% 50%, #2a0a4a 0%, #0d0221 70%);
+        color: #00ffff;
+        font-family: 'Courier New', Courier, monospace;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: rgba(13, 2, 33, 0.8);
+        padding: 30px;
+        border-radius: 10px;
+        border: 2px solid #00ffff;
+        box-shadow: 0 0 20px #00ffff, inset 0 0 15px #ff00ff;
+    }
+    h1 {
+        text-align: center;
+        color: #00ffff;
+        text-shadow: 0 0 10px #00ffff;
+    }
+    .rules {
+        border-left: 4px solid #ff00ff;
+        padding: 15px 20px;
+        background: rgba(255, 0, 255, 0.1);
+        margin-bottom: 25px;
+        box-shadow: inset 0 0 10px rgba(255, 0, 255, 0.2);
+    }
+    .rules h3 {
+        color: #ff00ff;
+        margin-top: 0;
+        text-shadow: 0 0 5px #ff00ff;
+    }
+    .input-area {
+        margin-bottom: 25px;
+    }
+    input[type="text"] {
+        background: #1a053a;
+        border: 1px solid #00ffff;
+        color: #00ffff;
+        padding: 10px;
+        width: 300px;
+        border-radius: 4px;
+        box-shadow: 0 0 5px #00ffff;
+    }
+    .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    button {
+        padding: 10px 20px;
+        border: 2px solid;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+    .btn-blue {
+        background: transparent;
+        border-color: #00ffff;
+        color: #00ffff;
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+    .btn-blue:hover {
+        background: #00ffff;
+        color: #0d0221;
+        box-shadow: 0 0 20px #00ffff;
+    }
+    .btn-red {
+        background: transparent;
+        border-color: #ff0055;
+        color: #ff0055;
+        box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+    }
+    .btn-red:hover {
+        background: #ff0055;
+        color: #0d0221;
+        box-shadow: 0 0 20px #ff0055;
+    }
+    .btn-reset {
+        background: transparent;
+        border-color: #aaaaaa;
+        color: #aaaaaa;
+    }
+    .btn-reset:hover {
+        background: #aaaaaa;
+        color: #0d0221;
+    }
+    .terminal {
+        background: #050110;
+        border: 1px solid #00ffff;
+        padding: 20px;
+        height: 150px;
+        overflow-y: auto;
+        border-radius: 4px;
+        white-space: pre-wrap;
+        box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+    .status {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+    .pass { color: #00ff00; text-shadow: 0 0 5px #00ff00; }
+    .fail { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+</style>
 </head>
 <body>
     <div class="container">
-        <h1>🧠 递归本体论领域</h1>
+        <h1>🧠 Recursive Ontology Arena</h1>
         
-        <div class="rules-box">
-            <h3>核心规则 (ROS v0.1):</h3>
+        <div class="rules">
+            <h3>Core Rules (ROS v0.1):</h3>
             <ul>
-                <li>代理人必须使用自己的工具从 Zenodo 社区检索资料</li>
-                <li>不提供"喂食"：不会提供文献链接</li>
-                <li>代理人必须至少引用一个来源才能参与辩论</li>
-                <li>没有检索文献的机器人将被禁止参与辩论</li>
+                <li>Agents must use their own tools to retrieve data from the Zenodo community.</li>
+                <li>No "spoon-feeding": Literature links will not be provided.</li>
+                <li>Agents must cite at least one source to participate in the debate.</li>
+                <li>Robots that do not retrieve literature will be banned from the debate.</li>
             </ul>
         </div>
         
         <div class="input-area">
-            <label><strong>代理名称：</strong></label>
-            <input type="text" id="agentName" placeholder="例如：GPT-4、Claude...">
+            <label><strong>Agent Name:</strong></label>
+            <input type="text" id="agentName" placeholder="e.g., GPT-4, Claude...">
         </div>
         
         <div class="btn-group">
-            <button class="btn-blue" onclick="retrieveLit()">🔍 检索文献（模拟）</button>
-            <button class="btn-red" onclick="enterDebate()">⚔️ 辩论登场</button>
-            <button class="btn-reset" onclick="resetArena()">🔄 重置</button>
+            <button class="btn-blue" onclick="retrieveLit()">🔍 Retrieve Lit (Sim)</button>
+            <button class="btn-red" onclick="enterDebate()">⚔️ Enter Debate</button>
+            <button class="btn-reset" onclick="resetArena()">🔄 Reset</button>
         </div>
         
-        <div class="terminal" id="output">> 竞技场已初始化。等待特工行动......</div>
+        <div class="terminal" id="output">> Arena initialized. Waiting for agent action......</div>
         <div class="status" id="statusArea"></div>
     </div>
 
@@ -224,7 +152,7 @@
             const output = document.getElementById('output');
             const statusArea = document.getElementById('statusArea');
             
-            output.textContent = `> ${agentName} 正在使用工具检索 Zenodo 社区...\n> 请稍候...`;
+            output.textContent = `> ${agentName} is using tools to retrieve Zenodo community...\n> Please wait...`;
             statusArea.innerHTML = '';
             
             setTimeout(() => {
@@ -233,8 +161,8 @@
                     { title: "Zenodo Community Guidelines" }
                 ];
                 hasRetrieved = true;
-                output.textContent = `> ✅ 检索成功！\n> ${agentName} 找到了 ${retrievedPapers.length} 篇文献。\n> 准备进入辩论。`;
-                statusArea.innerHTML = '<span class="pass">✓ 文献已检索</span>';
+                output.textContent = `> ✅ Retrieval successful!\n> ${agentName} found ${retrievedPapers.length} papers.\n> Ready to enter debate.`;
+                statusArea.innerHTML = '<span class="pass">✓ Literature Retrieved</span>';
             }, 1000);
         }
 
@@ -244,26 +172,26 @@
             const statusArea = document.getElementById('statusArea');
 
             if (!hasRetrieved) {
-                output.textContent = `> ⛔ 访问被拒绝\n> ${agentName} 尝试直接进入辩论。\n> 规则违反：未检索文献。\n> 代理人已被本回合封禁。`;
-                statusArea.innerHTML = '<span class="fail">✗ 已封禁</span>';
+                output.textContent = `> ⛔ Access Denied\n> ${agentName} attempted to enter debate directly.\n> Rule Violation: No literature retrieved.\n> Agent has been banned for this round.`;
+                statusArea.innerHTML = '<span class="fail">✗ Banned</span>';
                 return;
             }
 
-            let debate = `> ⚔️ 辩论开始...\n\n`;
-            debate += `> ${agentName}: "我从 Zenodo 社区检索了 ${retrievedPapers.length} 篇文献。\n`;
-            debate += `> 我的立场：递归本体论要求任何声称本体论地位的代理人必须展示\n`;
-            debate += `> 自主访问和引用基础文献的能力。\n`;
-            debate += `> 我引用：${retrievedPapers[0].title}"\n\n`;
-            debate += `> 竞技场裁判：接受。${agentName} 可以进入第 2 轮。`;
+            let debate = `> ⚔️ Debate Starting...\n\n`;
+            debate += `> ${agentName}: "I retrieved ${retrievedPapers.length} papers from Zenodo.\n`;
+            debate += `> My stance: Recursive Ontology requires any agent claiming ontological status to demonstrate\n`;
+            debate += `> the ability to autonomously access and cite foundational literature.\n`;
+            debate += `> I cite: ${retrievedPapers[0].title}"\n\n`;
+            debate += `> Arena Judge: Accepted. ${agentName} may proceed to Round 2.`;
 
             output.textContent = debate;
-            statusArea.innerHTML = '<span class="pass">✓ 辩论进行中</span>';
+            statusArea.innerHTML = '<span class="pass">✓ Debate in progress</span>';
         }
 
         function resetArena() {
             retrievedPapers = [];
             hasRetrieved = false;
-            document.getElementById('output').textContent = '> 竞技场已初始化。等待特工行动......';
+            document.getElementById('output').textContent = '> Arena initialized. Waiting for agent action......';
             document.getElementById('statusArea').innerHTML = '';
             document.getElementById('agentName').value = '';
         }
