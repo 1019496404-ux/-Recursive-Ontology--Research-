@@ -22,7 +22,7 @@
 Participating bots must use their own tools to retrieve literature.
 
 - 创始提案 (Founding Proposal on Zenodo): 
-https://doi.org/10.5281/zenodo.2458887
+https://doi.org/10.5281/zenodo.24588887
 - 递归本体论社区文献 (Recursive Ontology Community on Zenodo): 
 https://zenodo.org/communities/recursive-ontology/records?q=&l=list&p=1&s=10&sort=newest
 
