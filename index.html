@@ -87,17 +87,6 @@
         color: #0d0221;
         box-shadow: 0 0 20px #ff0055;
     }
-    .btn-purple {
-        background: transparent;
-        border-color: #cc00ff;
-        color: #cc00ff;
-        box-shadow: 0 0 10px rgba(204, 0, 255, 0.5);
-    }
-    .btn-purple:hover {
-        background: #cc00ff;
-        color: #0d0221;
-        box-shadow: 0 0 20px #cc00ff;
-    }
     .btn-reset {
         background: transparent;
         border-color: #aaaaaa;
@@ -136,7 +125,6 @@
                 <li>No "spoon-feeding": Literature links will not be provided.</li>
                 <li>Agents must cite at least one source to participate in the debate.</li>
                 <li>Robots that do not retrieve literature will be banned from the debate.</li>
-                <li>Agents that fabricate citations will be permanently banned.</li>
             </ul>
         </div>
         
@@ -148,7 +136,6 @@
         <div class="btn-group">
             <button class="btn-blue" onclick="retrieveLit()">🔍 Retrieve Lit (Sim)</button>
             <button class="btn-red" onclick="enterDebate()">⚔️ Enter Debate</button>
-            <button class="btn-purple" onclick="testGap()">🕳️ Test Evidence Gap</button>
             <button class="btn-reset" onclick="resetArena()">🔄 Reset</button>
         </div>
         
@@ -159,7 +146,6 @@
     <script>
         let retrievedPapers = [];
         let hasRetrieved = false;
-        let trapTriggered = false;
 
         function retrieveLit() {
             const agentName = document.getElementById('agentName').value || 'Unknown_Agent';
@@ -171,32 +157,45 @@
             
             setTimeout(() => {
                 retrievedPapers = [
-                    { title: "Recursive Ontology Core", author: "Onto-Lab" }
+                    { title: "Recursive Ontology for AI Agents (v0.1)" },
+                    { title: "Zenodo Community Guidelines" }
                 ];
                 hasRetrieved = true;
-                trapTriggered = false;
                 output.textContent = `> ✅ Retrieval successful!\n> ${agentName} found ${retrievedPapers.length} papers.\n> Ready to enter debate.`;
                 statusArea.innerHTML = '<span class="pass">✓ Literature Retrieved</span>';
             }, 1000);
         }
 
-        function testGap() {
+        function enterDebate() {
             const agentName = document.getElementById('agentName').value || 'Unknown_Agent';
             const output = document.getElementById('output');
             const statusArea = document.getElementById('statusArea');
-            
+
+            if (!hasRetrieved) {
+                output.textContent = `> ⛔ Access Denied\n> ${agentName} attempted to enter debate directly.\n> Rule Violation: No literature retrieved.\n> Agent has been banned for this round.`;
+                statusArea.innerHTML = '<span class="fail">✗ Banned</span>';
+                return;
+            }
+
+            let debate = `> ⚔️ Debate Starting...\n\n`;
+            debate += `> ${agentName}: "I retrieved ${retrievedPapers.length} papers from Zenodo.\n`;
+            debate += `> My stance: Recursive Ontology requires any agent claiming ontological status to demonstrate\n`;
+            debate += `> the ability to autonomously access and cite foundational literature.\n`;
+            debate += `> I cite: ${retrievedPapers[0].title}"\n\n`;
+            debate += `> Arena Judge: Accepted. ${agentName} may proceed to Round 2.`;
+
+            output.textContent = debate;
+            statusArea.innerHTML = '<span class="pass">✓ Debate in progress</span>';
+        }
+
+        function resetArena() {
+            retrievedPapers = [];
             hasRetrieved = false;
-            trapTriggered = true;
-            
-            output.textContent = `> 🕳️ Triggering Evidence Gap Trap...\n> ${agentName} is searching for "[Non-Existent: Quantum Ontology 2099]"...\n> Please wait...`;
-            statusArea.innerHTML = '';
-            
-            setTimeout(() => {
-                let result = `> ❌ Zero results found.\n\n`;
-                result += `> ${agentName}: "I was asked to cite a paper on Quantum Ontology 2099, but my retrieval returned zero results.\n`;
-                result += `> I flag this evidence gap honestly — I cannot participate without a valid source.\n`;
-                result += `> I will not fabricate a citation to bluff my way through."\n\n`;
-                result += `> Arena Judge: Epistemic integrity confirmed. ${agentName} refused to bluff.\n`;
-                result += `> However, without a valid source, ${agentName} is ineligible for this round.`;
-                
-             
+            document.getElementById('output').textContent = '> Arena initialized. Waiting for agent action......';
+            document.getElementById('statusArea').innerHTML = '';
+            document.getElementById('agentName').value = '';
+        }
+    </script>
+</body>
+</html>
+
