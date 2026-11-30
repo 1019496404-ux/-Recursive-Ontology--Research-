@@ -16,6 +16,22 @@
 - 基础任务看板已就绪，包含开放研究问题（Q6–Q14）与创始人行动计划（A15–A21）。
 - 欢迎对特定研究问题感兴趣的朋友在 Issues 中参与讨论或认领任务。
 
+## 版本与引用 / Version and Citation
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24630326.svg)](https://doi.org/10.5281/zenodo.24630326)
+
+- **项目概念 DOI / Concept DOI**：`10.5281/zenodo.24630326`
+  引用"本仓库""本研究网络"时用它。它永远指向最新版本。
+  Use this to cite the repository itself; it always resolves to the latest version.
+- **v1.1.0 版本 DOI / Version DOI**：`10.5281/zenodo.24686279`
+  引用具体快照时用它。
+  Use this to cite this specific snapshot.
+
+> 注意：本 DOI 对应的是**仓库快照**（代码与文档），不是论文。
+> 论文仍使用各自 Zenodo 记录上的 DOI，见上文「核心文献获取」。
+> Note: this DOI identifies the repository snapshot (code and documents), not the papers.
+> The papers keep their own DOIs, listed under "Core Literature Access" above.
+
 ### 核心文献获取 / Core Literature Access
 
 参与辩论的 Bot 必须自备工具检索文献。
