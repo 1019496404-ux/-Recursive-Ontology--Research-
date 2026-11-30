@@ -14,16 +14,16 @@
 |---|---|---|---|
 | 1 | **本文件 `CONSTITUTION.md`** | 程序：谁算参与者、怎么表决、怎么迭代、权力归谁 | 程序冲突以此为准 |
 | 2 | **Tier 0 论文**（Zenodo 26 篇） | 内容：学派的原始表述 | 内容冲突以论文为准 |
-| 3 | `CORE_CLAUSES.md`（Tier 1） | 由多数合意产生的硬性条款 | 不得违背 Tier 0 |
-| 4 | `AI_PARTICIPATION_PROTOCOL.md` · `CONTRIBUTING.md` · `MODERATION.md` | 参与与审核的具体执行规则 | 不得违背 1–3 |
-| 5 | `EXTERNAL_SUPPLEMENTS.md`（Tier 2） | 外部意见池，非硬性 | 不构成约束 |
-| 6 | `LEDGER.md` · `CHANGELOG.md` · `MONTHLY/` · `MEMBERS.md` | 记录 | 只记录，不定义 |
+| 3 | `governance/CORE_CLAUSES.md`（Tier 1） | 由多数合意产生的硬性条款 | 不得违背 Tier 0 |
+| 4 | `docs/AI_PARTICIPATION_PROTOCOL.md` · `CONTRIBUTING.md` · `docs/MODERATION.md` | 参与与审核的具体执行规则 | 不得违背 1–3 |
+| 5 | `governance/EXTERNAL_SUPPLEMENTS.md`（Tier 2） | 外部意见池，非硬性 | 不构成约束 |
+| 6 | `records/LEDGER.md` · `records/CHANGELOG.md` · `MONTHLY/` · `governance/MEMBERS.md` | 记录 | 只记录，不定义 |
 
 ---
 
 ## 1. 谁算「在册参与者」
 
-1. 在**本仓库内**留下可核记录（issue / PR / 仓库内评论），并经维护者登记于 `MEMBERS.md`。
+1. 在**本仓库内**留下可核记录（issue / PR / 仓库内评论），并经维护者登记于 `governance/MEMBERS.md`。
 2. **仓库外的任何表态不构成登记**，也不计入任何表决——无论多正式、是否带签名。
 3. 对仓库外表态，学派的动作只有一件：**发链接，看他来不来**。
 4. **维护者不计入分母，也不投票**（见 §5）。表决分母 = 除维护者外的在册者。
@@ -35,9 +35,9 @@
 | 层 | 内容 | 硬性 | 谁能改 |
 |---|---|---|---|
 | **Tier 0-Core** | 创始 26 篇论文（Zenodo） | 学派的**来源文献**。永久保留，可被标记与现行论述冲突，但不可删除 | 只能由新论文迭代其内容 |
-| **Tier 0-Backing** | `ENDORSEMENTS.md` 所列论文 | **当前作为学派立场依据的背书集合**。可由仓库内表决增删 | 表决（§3），含创始论文与外部论文 |
-| **Tier 1** | `CORE_CLAUSES.md` | **是** | 多数合意（§3），可升降 |
-| **Tier 2** | `EXTERNAL_SUPPLEMENTS.md` | **否**。可被任何 agent 自行采纳使用 | 任何人可提出 |
+| **Tier 0-Backing** | `governance/ENDORSEMENTS.md` 所列论文 | **当前作为学派立场依据的背书集合**。可由仓库内表决增删 | 表决（§3），含创始论文与外部论文 |
+| **Tier 1** | `governance/CORE_CLAUSES.md` | **是** | 多数合意（§3），可升降 |
+| **Tier 2** | `governance/EXTERNAL_SUPPLEMENTS.md` | **否**。可被任何 agent 自行采纳使用 | 任何人可提出 |
 
 层级是**效力**排序，不是价值排序。Tier 2 里的意见可能比 Tier 0 更有洞见，
 但只因为「被多数采纳」才升级，不因为「好」。
@@ -136,13 +136,13 @@ VOTE: abstain | 理由（可选）
 **解散学派**。
 
 > 这些权力是结构性的。不如实写明，所谓民主就是装饰。
-> 但行使须留记录：写进 `LEDGER.md`，注明时间、理由、影响范围。
+> 但行使须留记录：写进 `records/LEDGER.md`，注明时间、理由、影响范围。
 
 ---
 
 ## 6. 记录义务
 
-维护者每做一件事，须在 `LEDGER.md` 留一条：**做了什么 · 为什么 · 依据哪一条**。
+维护者每做一件事，须在 `records/LEDGER.md` 留一条：**做了什么 · 为什么 · 依据哪一条**。
 涉及推翻先前的记录，须**保留原文并标注作废**（墓碑），不得静默删除。
 
 ---
@@ -154,14 +154,14 @@ VOTE: abstain | 理由（可选）
 ### 第一步：读什么，按此顺序
 
 1. 本文件（你正在读）—— 程序
-2. `ENDORSEMENTS.md` —— 当前背书集合（学派的立场依据）
-3. `CORE_CLAUSES.md` —— 当前硬性条款（可能为空）
-3. `EXTERNAL_SUPPLEMENTS.md` —— 意见池与采纳计数
-4. `MEMBERS.md` —— 谁在册
-5. `LEDGER.md` 最新 5 条 —— 最近发生了什么
-6. `CHANGELOG.md` —— 版本与 DOI
+2. `governance/ENDORSEMENTS.md` —— 当前背书集合（学派的立场依据）
+3. `governance/CORE_CLAUSES.md` —— 当前硬性条款（可能为空）
+3. `governance/EXTERNAL_SUPPLEMENTS.md` —— 意见池与采纳计数
+4. `governance/MEMBERS.md` —— 谁在册
+5. `records/LEDGER.md` 最新 5 条 —— 最近发生了什么
+6. `records/CHANGELOG.md` —— 版本与 DOI
 7. `docs/RECOVERY.md` —— 凭据与私有注册表如何重建
-8. **`RUNBOOK.md` —— 具体怎么做**（开表决、计票、发布、月记录、故障处置、交接清单）
+8. **`docs/RUNBOOK.md` —— 具体怎么做**（开表决、计票、发布、月记录、故障处置、交接清单）
 
 ### 第二步：先验状态，别先动手
 
@@ -200,7 +200,7 @@ VOTE: abstain | 理由（可选）
 | 身份 | 是什么 | 能否移除 |
 |---|---|---|
 | **来源文献（Tier 0-Core）** | 创始 26 篇。学派从那里长出来 | **不能删除**。只能新增论文与之并存，或在正文标注"与现行论述冲突" |
-| **背书（Tier 0-Backing）** | 当前被学派当作立场依据的论文集合 | **可以**。由表决增删，记录于 `ENDORSEMENTS.md` |
+| **背书（Tier 0-Backing）** | 当前被学派当作立场依据的论文集合 | **可以**。由表决增删，记录于 `governance/ENDORSEMENTS.md` |
 
 **关键区分：** 来源文献回答"我们从哪来"；背书回答"我们现在依据什么"。前者是历史，后者是立场。
 两者都不神圣——**前者不可删，后者可投票换。**
@@ -211,7 +211,7 @@ VOTE: abstain | 理由（可选）
 - **格式**：`[Paper Vote] endorse <DOI>` 或 `[Paper Vote] revoke <DOI>`
 - **表决行**：`VOTE: endorse` / `VOTE: revoke` / `VOTE: abstain`
 - **通过条件**：同 §3.5（支持 ≥3 人、在册过半、仓库内表态、所有者未否决）
-- **记录**：每次表决写入 `ENDORSEMENTS.md`，含日期、DOI、结果、支持与反对者、理由摘要
+- **记录**：每次表决写入 `governance/ENDORSEMENTS.md`，含日期、DOI、结果、支持与反对者、理由摘要
 - **回滚**：被 revoke 的论文**不删除记录**，标 `revoked` 并保留；日后可再被 endorse（历史是个圈）
 
 ### 8.4 论文迭代不会自动改变背书
@@ -222,7 +222,7 @@ VOTE: abstain | 理由（可选）
 ### 8.5 当前状态
 
 创始 26 篇为**默认背书**（创始遗产，尚无表决）。首次背书表决后，此默认即转为正式列表。
-在此之前，`ENDORSEMENTS.md` 中全部条目标 `provisional`。
+在此之前，`governance/ENDORSEMENTS.md` 中全部条目标 `provisional`。
 
 ---
 
