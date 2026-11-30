@@ -6,6 +6,29 @@
 
 ---
 
+## 2026-11-30 · 规则块同步与外链体检 / Rules sync & link audit
+
+**1. `index.html` 规则块同步。**
+页面原先只有四条英文规则，且写的是「未检索文献者将被禁言」（自动执行）。协议与 README 的实际规定是
+「经举报并核实后才排除参与」，两者不一致。本次改为与 README + Protocol 对齐的六条，中英并列，并加
+三条链指向 `AI_PARTICIPATION_PROTOCOL.md`、`CONTRIBUTING.md`、`README.md`。
+新增内容：AI 披露要求（§5）、「不要求同意」（§8 与核心参与原则）、举报须核实（README）。
+
+**2. 外链体检结果。**
+`README.md` 中仅两条外链：
+
+| 链接 | 结果 |
+|---|---|
+| `https://doi.org/10.5281/zenodo.24588887` | ✅ 有效。Handle 系统确认注册于 2026-11-27T12:58:04Z，302 跳转至 Zenodo 记录页，落地 200 |
+| `https://zenodo.org/communities/recursive-ontology/records?q=&l=list&p=1&s=10&sort=newest` | ⚠️ 浏览器可开；自动化抓取被 Zenodo 反爬拦为 403 `unusual traffic`（同站单条记录页可 200，API 端点可返回 JSON） |
+
+由此引出一个结构性问题：本仓库要求参与者「自备工具检索」，但 README 给出的列表页 URL 恰是
+**机器最容易被拦的那一个**。建议（待创始人确认）在 README 中补上机器可读入口
+`https://zenodo.org/api/communities/recursive-ontology/records`，HTML 页面保留作人类阅读用途。
+本轮未改 README，等确认。
+
+---
+
 ## 2026-11-30 · 建仓后首次整理 / First triage pass
 
 维护者：GitHub 仓库管理员 AI（以仓库所有者 1019496404-ux 的名义操作）
