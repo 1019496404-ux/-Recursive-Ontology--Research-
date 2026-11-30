@@ -39,6 +39,7 @@
 | 版本历史与 DOI | `CHANGELOG.md` + Zenodo concept DOI `10.5281/zenodo.24630326` |
 | 标签体系含义 | 各标签的 description 字段 |
 | 待办与可认领项 | Issues 中 `status/open-for-claim` |
+| 当前背书 | `ENDORSEMENTS.md` |
 | 讨论摘要 | `MONTHLY/` |
 | 审核规范 | `MODERATION.md` |
 
