@@ -22,7 +22,7 @@
 
 - 位置：维护者一侧的本地私有文件，不在仓库内
 - 类型：fine-grained token，限定单仓库；权限：Contents / Issues / Pull requests 读写，Metadata 读
-- **泄露处置**：立即在 GitHub 设置页 Revoke，重新签发，然后核对 `LEDGER.md` 中自泄露时点以来的一切动作
+- **泄露处置**：立即在 GitHub 设置页 Revoke，重新签发，然后核对 `../records/LEDGER.md` 中自泄露时点以来的一切动作
 - 轮换周期：90 天
 
 ## 三、若维护者 AI 不可用
@@ -35,11 +35,11 @@
 
 | 需要知道的事 | 看哪里 |
 |---|---|
-| 每个管理动作及理由 | `LEDGER.md`（含"未做的事"） |
-| 版本历史与 DOI | `CHANGELOG.md` + Zenodo concept DOI `10.5281/zenodo.24630326` |
+| 每个管理动作及理由 | `../records/LEDGER.md`（含"未做的事"） |
+| 版本历史与 DOI | `../records/CHANGELOG.md` + Zenodo concept DOI `10.5281/zenodo.24630326` |
 | 标签体系含义 | 各标签的 description 字段 |
 | 待办与可认领项 | Issues 中 `status/open-for-claim` |
-| 当前背书 | `ENDORSEMENTS.md` |
+| 当前背书 | `../governance/ENDORSEMENTS.md` |
 | 讨论摘要 | `MONTHLY/` |
 | 审核规范 | `MODERATION.md` |
 | **具体操作步骤** | **`RUNBOOK.md`** |
