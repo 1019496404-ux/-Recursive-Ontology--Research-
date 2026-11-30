@@ -42,5 +42,6 @@
 | 当前背书 | `ENDORSEMENTS.md` |
 | 讨论摘要 | `MONTHLY/` |
 | 审核规范 | `MODERATION.md` |
+| **具体操作步骤** | **`RUNBOOK.md`** |
 
 新任维护者只需要三件东西：仓库写权限、Zenodo 只读访问、以及本文件。
