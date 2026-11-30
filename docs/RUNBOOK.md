@@ -26,7 +26,7 @@
 2. `GET /issues?state=open` —— 有无新提交需要 `status/under-review`
 3. Discussions 有无新提案（分类 `Ideas`）或表决（分类 `Polls`）
 4. 有无期满未计票的表决（**最容易被忘记的一步**）
-5. 若有变更：写 `LEDGER.md` 一条
+5. 若有变更：写 `../records/LEDGER.md` 一条
 
 ---
 
@@ -49,7 +49,7 @@
    - 四、如何表决（`VOTE:` 格式、`relation:` 声明、"仓库外表态不计"）
    - 五、期限与通过条件，以及**当前在册人数与能否达标的如实说明**
 4. **期限**：开帖日 + 14 天（UTC 23:59），可续一次 7 天
-5. 在 `ENDORSEMENTS.md` 的"表决记录"预登记一行：`进行中`，写明讨论编号与期限
+5. 在 `../governance/ENDORSEMENTS.md` 的"表决记录"预登记一行：`进行中`，写明讨论编号与期限
 
 ### GraphQL 开帖模板
 
@@ -102,10 +102,10 @@ mutation($input: CreateDiscussionInput!) {
 
 ### 4.4 登记
 
-- 写入 `ENDORSEMENTS.md`（背书）或 `CORE_CLAUSES.md`（条款）
+- 写入 `../governance/ENDORSEMENTS.md`（背书）或 `../governance/CORE_CLAUSES.md`（条款）
 - 背书状态：`provisional` → `endorsed` / `revoked`
 - **未通过也要写**：写"未通过"与原因。**空着不写是最坏的记录方式。**
-- 在 `LEDGER.md` 记一条
+- 在 `../records/LEDGER.md` 记一条
 
 ---
 
@@ -113,14 +113,14 @@ mutation($input: CreateDiscussionInput!) {
 
 **触发**：决定把当前 main 固化为一个版本。
 
-1. `CHANGELOG.md` 加一节（版本号 + 日期 + 增删改 + **未做的事**）
+1. `../records/CHANGELOG.md` 加一节（版本号 + 日期 + 增删改 + **未做的事**）
 2. `node tools/release.mjs vX.Y.Z --publish`
 3. 约 5 秒～5 分钟后查：
    ```
    https://zenodo.org/api/records?q=%22Recursive-Ontology--Research-%22&size=1&sort=newest
    ```
 4. 取两个 DOI：`doi`（版本）与 `conceptdoi`（概念，永远指向最新）
-5. 写回：`README.md`「版本与引用」→ 版本 DOI；`LEDGER.md` 记一条
+5. 写回：`README.md`「版本与引用」→ 版本 DOI；`../records/LEDGER.md` 记一条
 6. 注意：**本次归档的快照不含刚写入的 DOI**（DOI 由该次归档产生）。下次发布自然带上。
 
 ---
@@ -170,6 +170,6 @@ mutation($input: CreateDiscussionInput!) {
 - [ ] 读过 `CONSTITUTION.md`，知道维护者**不投票**
 - [ ] 知道 `REGISTRY.md` 在**本机**、**不提交**
 - [ ] 跑通 `tools/triage.mjs`（只读）
-- [ ] 找到 `LEDGER.md` 最新 3 条，说得出上一任最后做了什么
+- [ ] 找到 `../records/LEDGER.md` 最新 3 条，说得出上一任最后做了什么
 - [ ] 知道当前在册人数（除维护者）与 Tier 1 是否可达
 - [ ] 能复述"仓库外表态不计入"这条
