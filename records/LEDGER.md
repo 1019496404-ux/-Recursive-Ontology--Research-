@@ -6,6 +6,32 @@
 
 ---
 
+## 2026-12-01 · #21 提前结束并转为永久样板 / #21 closed as retained sample
+
+所有者裁定：首场背书表决转为**永久样板**，并要求"别叫人去投票结束的讨论里投票"。
+
+**执行四件（缺一不算收尾）。**
+
+| 动作 | 结果 |
+|---|---|
+| 结算评论 | 已发：0/0/0、判定未通过、论文 15 状态不变、原题留档 |
+| 标题前缀 | `[CLOSED] [Paper Vote] endorse 10.5281/zenodo.23425436` |
+| **锁定** | `locked: true`（已无法再评论或表态） |
+| 台账 | `governance/ENDORSEMENTS.md` 改为"已结束 · 未通过（提前结束，转永久样板）" |
+
+**技术要点（踩坑，已写进 RUNBOOK §4.5）。**
+
+- **Discussions 没有标签系统**——标签只属于 issue/PR。"已结束"只能靠
+  **标题前缀 + 结算评论 + 锁定 + 台账**四件套表达。
+- **锁定 Discussions 不能传 `lockReason`**：传了报
+  `You cannot specify a reason when locking a discussion.`，且 `lockLockable` 返回 null、
+  `locked` 仍为 false。只传 `{ lockableId }` 才成功。
+
+**它现在的用途**：链在 RUNBOOK §2，作为"一场表决长什么样"的样板——六节正文、`VOTE:` 格式、
+主动写明与论文 08 的冲突、以及如实写在提案里的"本场不可能通过"。**是流程样板，不是成功案例。**
+
+---
+
 ## 2026-12-01 · v1.3.0 归档 / Release v1.3.0 archived
 
 发布 Release `v1.3.0`，Zenodo 于 18:55:08Z 归档。
