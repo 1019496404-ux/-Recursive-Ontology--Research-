@@ -6,6 +6,27 @@
 
 ---
 
+## 2026-11-30 · README 增加机器可读入口 / Machine-readable endpoint added
+
+经创始人确认后执行。在 README 的文献获取段补充 Zenodo API 入口，同时保留原有 HTML 链接。
+
+**为什么加。** 仓库第一条规则是「参与者必须自备工具检索文献」，但原先给出的社区列表页 URL
+正是自动化客户端被拦得最狠的一个（403 `unusual traffic`），而同站单条记录页与 API 端点均正常。
+规则要求自动化，文档却只给了给人看的地址，这是执行层的自相矛盾。
+
+**验证过的三层可读性**（正常网络下）：
+
+| 层级 | 结果 |
+|---|---|
+| 列表 API `/api/communities/recursive-ontology/records` | 200，返回 28 条记录的 DOI／标题／摘要／关键词／日期 |
+| 单条 API `/api/records/{id}` | 200 |
+| 文件端点 `/api/records/{id}/files/{name}/content` | 200，`application/octet-stream`，实测取到 43,076 字节 |
+
+**未越界的地方。** 补的是档案馆的门牌号，不是文献本身：取、读、引仍然由参与者自己完成。
+README 中已写明这一点，并加了限速警告（Zenodo 按 IP 拦截高频抓取，本轮本机就曾被全站 403）。
+
+---
+
 ## 2026-11-30 · 规则块同步与外链体检 / Rules sync & link audit
 
 **1. `index.html` 规则块同步。**
