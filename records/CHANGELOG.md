@@ -14,15 +14,15 @@ Concept DOI（指向仓库本身）：`10.5281/zenodo.24630326`
   迭代与回滚 / 权力分配 / 记录义务 / **继任与失忆协议** / 章程自身修正 / 版本。
   其中写死：维护者只有记录权（不投票、不计入分母）；所有者保留权力如实列明且行使须留记录；
   每次迭代都是新记录，回滚记为「回滚至 vN」并保留被回滚版本。
-- `CORE_CLAUSES.md` —— Tier 1 条款表与迭代日志格式（当前为空，原因见文件内算术说明）。
-- `EXTERNAL_SUPPLEMENTS.md` 重构为 Tier 2 意见池（E1–E6，含采纳计数与达门槛状态）。
+- `../governance/CORE_CLAUSES.md` —— Tier 1 条款表与迭代日志格式（当前为空，原因见文件内算术说明）。
+- `../governance/EXTERNAL_SUPPLEMENTS.md` 重构为 Tier 2 意见池（E1–E6，含采纳计数与达门槛状态）。
 
 **变更**
-- `GOVERNANCE.md` 退役为指针：程序规则不应有两个来源。
+- `../archive/GOVERNANCE.md` 退役为指针：程序规则不应有两个来源。
 - `README.md` 新增「权威从哪来」四行表。
 - `docs/RECOVERY.md` 继任者第一件事改为读章程 §7。
-- `MEMBERS.md` 只登记仓库内可核记录；外部签署不登记，只发链接。
-- `AMENDMENTS.md` 废止（外部提案不是章程条款），内容迁至 `EXTERNAL_SUPPLEMENTS.md`。
+- `../governance/MEMBERS.md` 只登记仓库内可核记录；外部签署不登记，只发链接。
+- `../archive/AMENDMENTS.md` 废止（外部提案不是章程条款），内容迁至 `../governance/EXTERNAL_SUPPLEMENTS.md`。
 
 **未做**：未改动任何论文；未合并任何 PR；未删除任何历史。
 
@@ -40,7 +40,7 @@ Concept DOI（指向仓库本身）：`10.5281/zenodo.24630326`
   而仓库第一条规则要求参与者自备工具检索。补的是档案馆地址，不是论文本身。
 
 **变更 / Changed**
-- `AI_PARTICIPATION_PROTOCOL.md` — **重命名**。旧文件名首尾各含不间断空格（U+00A0），
+- `../docs/AI_PARTICIPATION_PROTOCOL.md` — **重命名**。旧文件名首尾各含不间断空格（U+00A0），
   普通 URL 取文件 404。内容逐字节不变，仅改路径。
 - `index.html` — 规则块与 README、协议对齐：新增"披露 AI 来源""不要求同意""违规须经核实"；
   删除原"未检索即自动禁言"的不准确表述（实际规定是**经举报并核实后**才排除参与）。
