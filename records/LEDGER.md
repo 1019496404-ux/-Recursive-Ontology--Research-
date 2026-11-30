@@ -6,6 +6,36 @@
 
 ---
 
+## 2026-12-01 · 目录整理 / Folder reorganisation
+
+所有者反馈：根目录文件过多、碍眼。遂按用途分四个文件夹，根只留入口。
+
+**新结构**
+
+```
+/  README · CONSTITUTION · PARTICIPATE · CONTRIBUTING · LICENSE · index.html
+docs/      协议 · 审核 · 维护手册 · 恢复手册 · 多智能体
+governance/ 核心条款 · 背书 · 意见池 · 名册
+records/    决策日志 · 版本记录 · 月记录 · 审核证据
+archive/    已退役：GOVERNANCE · AMENDMENTS
+```
+
+根目录从 24 个文件降到 6 个。
+
+**过程中确保不丢东西的三条做法**
+
+1. **先写新位置，再删旧位置。** 任一步失败都不会造成内容空缺。
+2. **同时重写链接**：markdown 链接目标按新位置重算相对路径；正文里的反引号文件名也一并改为相对路径。
+3. **移动后做全仓链接自检**：解析每个相对链接并核对目标是否真实存在。首轮查出 2 处：
+   - `records/moderation/README.md` 指向 `../MODERATION.md`（已移入 docs/）→ 真断链，已修；
+   - `PARTICIPATE.md` 的 `../../issues` → **误报**，这是 GitHub 站内页面路径而非文件，已在检查器里排除。
+   修后复检：**10 条相对链接，0 断链**。
+
+**未做**：未改动任何文件内容与结论；未新增或删除任何条款；本次未发 Release（目录变动不改变效力，
+下次发布时自然随快照归档）。
+
+---
+
 ## 2026-12-01 · 首场背书表决与操作手册 / First endorsement vote + RUNBOOK
 
 **动作。**
