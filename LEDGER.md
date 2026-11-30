@@ -6,6 +6,30 @@
 
 ---
 
+## 2026-12-01 · 首场背书表决与操作手册 / First endorsement vote + RUNBOOK
+
+**动作。**
+
+1. **开启首场示范性背书表决** → 讨论 [#21](https://github.com/1019496404-ux/-Recursive-Ontology--Research-/discussions/21)，
+   标的为论文 15《The Scrutiny That Does Not Land》（`10.5281/zenodo.23425436`）。
+   期满 2026-12-15 23:59Z。理由：它是全集里唯一在正文开头撤回自己上一篇表述的一篇，
+   最适合作为"我们如何对待自己的错误"的样板。提案正文已写明它与论文 08 增量原则的**已知张力**，
+   没有隐瞒。
+2. **新建 `RUNBOOK.md`** —— 维护操作手册，十节：前置条件 / 日常巡检 / 开背书表决 / 开条款表决 /
+   期满计票 / 发布归档 / 月记录 / 违规处理 / 标签维护 / **已知故障与坑** / **交接检查清单**。
+3. `CONSTITUTION.md` §7 继任读取顺序补第 8 项指向手册；`docs/RECOVERY.md` 状态映射补一行。
+4. `ENDORSEMENTS.md` 预登记该场表决为"进行中"。
+
+**如实记下的两件事。**
+
+- **本场表决算术上不能通过**（除维护者外在册 1 人）。仍然开启，因为**流程本身成为先例**：
+  格式、计票、记录、以及"票数不足时如何收场"，后来者照抄即可。
+- **GraphQL 无法创建 Discussions 分类**（`CreateDiscussionCategoryInput isn't defined`）。
+  故本场使用现有的 `Polls` 分类，提案用 `Ideas`。若所有者希望有专用分类，
+  需在网页端手动创建——这一步已写进 RUNBOOK §9 的故障表。
+
+---
+
 ## 2026-12-01 · 章程 v1.1.0：论文与背书 / Papers and endorsement
 
 **所有者裁定。** 论文**不是不变的**：任何人可把论文发到 Zenodo 的 `recursive-ontology` 社区；
