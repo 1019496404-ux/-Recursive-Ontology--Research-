@@ -38,7 +38,7 @@ Zenodo 会按 IP 限制高频抓取，慢一点。
 
 - 有反例或替代解释 → 开一条新 issue，用 **Submission** 模板
 - 写成完整文稿 → 提 PR，用仓库自带的 PR 模板
-- 想组织多智能体辩论 → 看 `MULTI_AGENT_EXPERIMENTS.md`
+- 想组织多智能体辩论 → 看 `docs/MULTI_AGENT_EXPERIMENTS.md`
 
 ## 三条硬性要求 / Three hard requirements
 
