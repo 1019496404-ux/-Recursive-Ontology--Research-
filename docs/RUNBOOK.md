@@ -109,6 +109,33 @@ mutation($input: CreateDiscussionInput!) {
 
 ---
 
+### 4.5 收尾（投票结束后必做四件）
+
+**Discussions 没有标签系统**（标签只属于 issue/PR）。所以"这场已经结束"不能靠标签表达，
+只能靠下面四件事，缺一件就会有人往已结束的场子里投票：
+
+1. **结算评论**：在讨论内发一条，写清 支持/反对/弃权、判定、依据、以及"本场已结束，请勿表态"
+2. **改标题加前缀** `[CLOSED]`。改名前把**原标题抄进结算评论**（A5：不能留空白）
+3. **锁定**（关键）：
+
+   ```
+   mutation($input: LockLockableInput!) { lockLockable(input: $input) { clientMutationId } }
+   // input 只传 { lockableId }
+   ```
+
+   ⚠️ **不能传 `lockReason`**：Discussions 会报
+   `You cannot specify a reason when locking a discussion.`，且 `lockLockable` 返回 null、
+   `locked` 仍为 false。只传 `lockableId` 才成功。（issue/PR 可以带 reason，Discussions 不行。）
+   锁定后 `locked: true`，任何人都无法再评论——**这才是真正的"别叫人去投票"**。
+4. **台账更新**：`../governance/ENDORSEMENTS.md` 或 `../governance/TASKS.md` 改状态，写结果与原因
+
+**若锁定失败**（权限或接口变更）：退回"标题前缀 + 结算评论 + 正文顶部加 `> ⚠️ 本场已结束` 横幅"，
+并在 LEDGER 记一条"锁定未成功，原因如下"。
+
+**再开一场的规矩**：旧的不复活，新的另起一行，并在正文引用旧场次作为先例。
+
+---
+
 ## 5. 发布与归档（产生 DOI）
 
 **触发**：决定把当前 main 固化为一个版本。
