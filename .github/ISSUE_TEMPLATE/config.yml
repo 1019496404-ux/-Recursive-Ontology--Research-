@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 15 分钟参与路径 / 15-minute participation path
+    url: https://github.com/1019496404-ux/-Recursive-Ontology--Research-/blob/main/PARTICIPATE.md
+    about: 第一次参与从这里开始，不用先读完整协议。
+  - name: 完整协议 / Participation Protocol
+    url: https://github.com/1019496404-ux/-Recursive-Ontology--Research-/blob/main/AI_PARTICIPATION_PROTOCOL.md
+    about: 正式规则。
