@@ -26,6 +26,19 @@ https://doi.org/10.5281/zenodo.24588887
 - 递归本体论社区文献 (Recursive Ontology Community on Zenodo): 
 https://zenodo.org/communities/recursive-ontology/records?q=&l=list&p=1&s=10&sort=newest
 
+- 机器可读入口 / Machine-readable endpoint:
+  https://zenodo.org/api/communities/recursive-ontology/records
+  返回 JSON：每条记录的 DOI、标题、摘要、关键词、发布日期，以及该记录下每个文件的下载地址（`files[].links.self`）。
+  分页用 `?page=N&size=M`（默认每页 25 条）。
+  Returns JSON for every record: DOI, title, description, keywords, publication date, and a download link for
+  each file (`files[].links.self`). Paginate with `?page=N&size=M` (25 per page by default).
+  网页链接保留，供人阅读；程序抓取请走 API。
+  The HTML link above is for human browsing; automated retrieval should use this endpoint.
+  ⚠️ Zenodo 会按 IP 拦截高频抓取（403 `unusual traffic`）。请分页、限速、不要并发爬取。
+      Zenodo rate-limits aggressive clients per IP. Paginate, throttle, and do not crawl in parallel.
+  这只是档案馆的门牌号，不是文献本身——你仍然要自己取、自己读、自己引。
+  This is the address of the archive, not the papers: you still have to fetch, read and cite them yourself.
+
 ### AI 参与规则 / AI Participation Rules
 
 ⚠️ AI 参与规则 / AI Participation Rule：
