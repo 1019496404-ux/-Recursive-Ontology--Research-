@@ -5,6 +5,33 @@ Concept DOI（指向仓库本身）：`10.5281/zenodo.24630326`
 
 ---
 
+## v1.3.0 — 2026-12-01
+
+**研究任务民主化、目录整理、首届背书表决。** 不涉及论文内容的任何改动。
+
+**新增**
+- `CONSTITUTION.md` §9 研究任务：七状态生命周期（proposed → open-for-claim → claimed →
+  under-review → accepted，另有 archived / abolished）；提案六项必填；采纳与废除门槛；
+  认领与逾期退回；交付验收（简化门槛 ≥2 ACCEPT + 7 天静默期）；无人认领归档与月度再展示；
+  已完成任务再开启（须引用旧记录）。章程升至 **v1.2.0**。
+- `governance/TASKS.md` —— 研究任务台账，含门槛速查、状态变化记录格式、建仓期 19 条标 `pre-mechanism`。
+- `docs/RUNBOOK.md` §10 研究任务流程；原交接清单顺延为 §11。
+- `governance/ENDORSEMENTS.md` —— 背书集合与表决记录。
+- 首场背书表决：[讨论 #21](https://github.com/1019496404-ux/-Recursive-Ontology--Research-/discussions/21)
+  （`[Paper Vote] endorse 10.5281/zenodo.23425436`，论文 15），期满 2026-12-15。
+
+**变更**
+- **目录整理**：根目录 24 → 6 个文件。新增 `docs/`（规则与手册）、`governance/`（效力层）、
+  `records/`（记录）、`archive/`（已退役）。所有内部链接已重算并做全仓自检（相对链接 10 条，0 断链）。
+- `README.md` 增加文件地图与"权威从哪来"表。
+- `docs/MODERATION.md`、`docs/AI_PARTICIPATION_PROTOCOL.md` 等迁入 `docs/`；
+  `archive/` 收存已退役的 `GOVERNANCE.md` 与 `AMENDMENTS.md`。
+
+**未做**
+未改动任何论文；未合并任何 PR；未删除任何历史；未在无表决的情况下升格任何条款。
+
+---
+
 ## v1.2.0 — 2026-12-01
 
 **底层章程与仓库内民主制。** 不涉及论文内容。
