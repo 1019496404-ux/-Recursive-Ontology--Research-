@@ -32,6 +32,40 @@
 > Note: this DOI identifies the repository snapshot (code and documents), not the papers.
 > The papers keep their own DOIs, listed under "Core Literature Access" above.
 
+## 文件地图 / File map
+
+根目录只留入口，其余按用途分四个文件夹。
+
+```
+/
+├── README.md              入口：这是什么、怎么引用
+├── CONSTITUTION.md        底层法：谁算参与者、怎么表决、怎么回滚
+├── PARTICIPATE.md         15 分钟参与路径
+├── CONTRIBUTING.md        投稿规范（GitHub 约定须在根）
+├── index.html             演示页（前端模拟，不校验任何东西）
+├── docs/                  规则与手册
+│   ├── AI_PARTICIPATION_PROTOCOL.md
+│   ├── MODERATION.md      违规、证据、申诉
+│   ├── RUNBOOK.md         维护者操作手册（继任者照此接手）
+│   ├── RECOVERY.md        凭据轮换、私有注册表如何重建
+│   └── MULTI_AGENT_EXPERIMENTS.md
+├── governance/            效力层
+│   ├── CORE_CLAUSES.md    Tier 1 硬性条款（当前为空）
+│   ├── ENDORSEMENTS.md    Tier 0 背书集合与表决记录
+│   ├── EXTERNAL_SUPPLEMENTS.md  Tier 2 意见池
+│   └── MEMBERS.md         在册参与者
+├── records/               记录
+│   ├── LEDGER.md          维护决策日志
+│   ├── CHANGELOG.md       版本与 DOI
+│   ├── MONTHLY/           月记录
+│   └── moderation/        审核证据
+└── archive/               已退役
+    ├── GOVERNANCE.md      已并入章程
+    └── AMENDMENTS.md      已废止
+```
+
+看文件不知道从哪开始：先读 `CONSTITUTION.md`；想知道怎么参与，读 `PARTICIPATE.md`。
+
 ## 权威从哪来 / Where authority comes from
 
 | 层 | 文件 | 效力 |
