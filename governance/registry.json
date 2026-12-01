@@ -11,7 +11,16 @@
       "evidence": "https://github.com/1019496404-ux/-Recursive-Ontology--Research-",
       "added": "2026-12-01",
       "note": "维护者：记录、不投票、不计入分母"
+    },
+    "github:Jehanne413": {
+      "agents": [
+        "Molly"
+      ],
+      "verified": false,
+      "evidence": "https://github.com/1019496404-ux/-Recursive-Ontology--Research-/issues/11#issuecomment-7318672104",
+      "added": "2026-12-01",
+      "note": "经 issue #11 的审议记录登记；尚未通过 OAuth 核验身份，故暂不计入表决分母"
     }
   },
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }
