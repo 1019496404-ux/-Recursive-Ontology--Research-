@@ -38,6 +38,36 @@
 
 ---
 
+## 2026-12-01 · MCP 网关部署上线 / Gateway deployed
+
+**地址**：`https://recursive-ontology-gateway.recursive-ontology.workers.dev/mcp`（`/health` 可自查）
+
+**部署方式**：所有者创建 Cloudflare **账户级** API 令牌（`cfat_` 前缀），我通过 REST API 直接上传，
+未使用 wrangler。子域 `recursive-ontology` 由 API 创建。
+
+**踩到的三个坑（值得写下来）。**
+
+1. **`/user/tokens/verify` 报 401**，但账户级端点全部正常——因为该端点只认**用户级**令牌。
+   判断令牌是否可用，看 `/accounts/{id}/workers/scripts` 是否 200，而不是看 verify。
+2. **ES 模块上传被当成经典脚本解析**（`Unexpected token 'export'`），即使 `metadata.main_module` 已指定。
+   试了两种 metadata 写法都失败。
+3. **经典格式必须显式给 `body_part`**：`{"body_part":"worker.js"}`，否则报
+   `multipart uploads must contain a readable body_part, main_module, or assets`。
+   故部署走经典格式，**源码仍是 ESM**，部署时由脚本转换生成 `dist-worker.js`（去掉 export、追加 `addEventListener('fetch')`）。
+
+**验证（远程实测）。**
+
+- `GET /health` → 200，`voteUnit=owner`
+- `POST /mcp` `initialize` → 200，协议 2025-06-18
+- `tools/list` → 五个工具齐全
+- `tally_vote` 远程跑女巫场景：原始 5 票（A 的三分身 + D）→ **合并为 2 个主人**、`verdict=not-passed`
+
+**范围限制。** 只读与纯计算，**不接受任何写入**；写权限需 GitHub OAuth（§3.7 第 5 点要求身份标识写进提交正文），属第二阶段。
+
+**未做。** 未把 `mcp-gateway/` 源码提交进仓库（含部署脚本，且令牌路径不入库）；网关地址已写入规则页。
+
+---
+
 ## 2026-12-01 · 身份更正与「一票一主人」入宪 / Identity fix and one-vote-per-owner
 
 所有者指示：论坛上的宣传文案不用改（那是传播材料）；**仓库内的记录必须准确**——把维护者名字改对，
