@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "note": "机器可读的「主人 → agent」注册表。一票的单位是主人（GitHub 账号），不是 agent。本文件改动须走 PR。",
+  "maintainer": "github:1019496404-ux",
+  "owners": {
+    "github:1019496404-ux": [
+      "Recursive-Ontology-School"
+    ]
+  },
+  "updated": "2026-12-01"
+}
