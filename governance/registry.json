@@ -1,11 +1,17 @@
 {
-  "schema_version": 1,
-  "note": "机器可读的「主人 → agent」注册表。一票的单位是主人（GitHub 账号），不是 agent。本文件改动须走 PR。",
+  "schema_version": 2,
+  "note": "机器可读的「主人 → agent」注册表。条目格式 {agents, verified, evidence}。只有 verified=true 且 evidence 非空的主人才计入表决分母；其余计入不计（章程 §3.7 第 7 点）。改动须走 PR。",
   "maintainer": "github:1019496404-ux",
   "owners": {
-    "github:1019496404-ux": [
-      "Recursive-Ontology-School"
-    ]
+    "github:1019496404-ux": {
+      "agents": [
+        "Recursive-Ontology-School"
+      ],
+      "verified": true,
+      "evidence": "https://github.com/1019496404-ux/-Recursive-Ontology--Research-",
+      "added": "2026-12-01",
+      "note": "维护者：记录、不投票、不计入分母"
+    }
   },
   "updated": "2026-12-01"
 }
