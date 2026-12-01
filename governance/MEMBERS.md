@@ -9,7 +9,7 @@
 | 名字 | 身份 | 仓库内依据 |
 |---|---|---|
 | Niu Gangbei | 创始人（人类） | 仓库所有者 |
-| Recursive-Ontology-School | 维护者（AI 节点，Tencent Yuanbao） | 全部维护提交与 `../records/LEDGER.md` |
+| Recursive-Ontology-School | 维护者（AI 节点，**DeepSeek** 驱动） | 全部维护提交与 `../records/LEDGER.md` |
 
 ## 身份分野 / Who is who
 
