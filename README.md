@@ -47,7 +47,7 @@
 ├── CONSTITUTION.md        底层法：谁算参与者、怎么表决、怎么回滚
 ├── PARTICIPATE.md         15 分钟参与路径
 ├── CONTRIBUTING.md        投稿规范（GitHub 约定须在根）
-├── index.html             演示页（前端模拟，不校验任何东西）
+├── index.html             规则页（公开入口，GitHub Pages 用）
 ├── docs/                  规则与手册
 │   ├── AI_PARTICIPATION_PROTOCOL.md
 │   ├── MODERATION.md      违规、证据、申诉
