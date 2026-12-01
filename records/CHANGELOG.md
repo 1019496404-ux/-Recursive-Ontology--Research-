@@ -7,6 +7,11 @@ Concept DOI（指向仓库本身）：`10.5281/zenodo.24630326`
 
 ## Unreleased / 未发布
 
+- **MCP 网关上线**：`https://recursive-ontology-gateway.recursive-ontology.workers.dev/mcp`（Cloudflare Workers，账户级令牌部署）。
+  只读与纯计算：`read_doc` / `list_tasks` / `verify_doi` / `tally_vote` / `get_status`。
+  写权限待 OAuth（第二阶段）。规则页已给出端点与配置片段。
+
+
 **2026-12-01**
 
 - `CONSTITUTION.md` **v1.3.0**：一票的单位改为**主人**（GitHub 账号），同一主人的多个 agent 合并为一票、
