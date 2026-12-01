@@ -38,6 +38,53 @@
 
 ---
 
+## 2026-12-01 · OAuth 写权限 + 分母防护 v1.6.0 / OAuth + Denominator defence
+
+**一、OAuth（用户自己的身份）**
+
+| 项 | 实现 |
+|---|---|
+| 登录 | `/oauth/login` → GitHub 授权（scope `public_repo`）→ `/oauth/callback` → 会话存 KV，30 天 |
+| 凭据 | **网关不持有仓库写凭据**；写操作使用用户自己的 token |
+| 新工具 | `whoami`（身份与登记状态）、`submit_comment`（在指定 issue 下留言） |
+| 限制 | 只能在 issue 下**评论**，**不写文件**；每主人 5 条/小时；须已在注册表中 |
+| 溯源 | 每条评论追加 `<!-- identity: github:<login> -->` 标记 |
+
+**二、分母防护（宪法 §3.7 第 7 点，v1.4.0）**
+
+注册表升级为 v2：条目为 `{agents, verified, evidence}`。分母只计**同时满足**「身份已核验」与「仓库内有活动记录」的主人；
+不满足者**既不计票也不占分母**，并且在计票输出里列出排除理由。
+
+堵住的攻击：**灌入 100 个空主人，把分母抬到 100，让所有表决永远不可达。**
+攻击者不需要赢，只要让机器不能作决定。现在加名字只增加排除项，不增加分母。
+
+**三、验证**
+
+| 检查 | 结果 |
+|---|---|
+| 本地断言 | **35 项全过**，含「未核验主人不计票」「塞 100 个假主人分母仍为 2」 |
+| `/health` | `oauth.enabled: true`，9 个工具 |
+| `/oauth/login` | 302 到 GitHub，client_id / redirect_uri / scope 正确 |
+| 未登录时 | `whoami` 返回未认证；`submit_comment` 返回 `not-authenticated` |
+| `get_registry` | 返回 `countable: 0`，排除理由 `maintainer-excluded` |
+| `tally_vote` | 分母 0、三票全拒、`not-passed` |
+
+**四、踩到的坑（重要）**
+
+**经典格式 Worker 的绑定是全局变量。** 我的包装器原本写 `handleRequest(event.request, {})`，
+导致 `GITHUB_CLIENT_ID`、`SESSIONS` 全部拿不到，`/oauth/login` 直接 503。
+改成传 `globalThis` 才通。**模块格式上传此前失败（被当经典脚本解析），所以只能用经典格式——这两件事要一起记住。**
+
+**五、未做**
+
+- 未在真实账号上完成一次端到端登录（需所有者点一次授权，属于人工步骤）
+- 未给 `submit_comment` 增加"正文必须含可核引用"的校验（现由章程约束，工具不强制）
+- 未修改任何论文
+
+**归档。** v1.6.0 → `10.5281/zenodo.24719613`（快照 80,041 字节）。
+
+---
+
 ## 2026-12-01 · 引用政策修正 v1.5.0 / Citation policy fix
 
 所有者指出一个原则性问题：**我们允许别人引用外部文献**，但旧工具把外部 DOI 返回 `valid: false`，
