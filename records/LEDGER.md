@@ -47,7 +47,7 @@
 | 项 | 结果 |
 |---|---|
 | `index.html` | 由「Recursive Ontology Arena」演示页重写为**规则页**（7,603 字符）。含：三层效力表、表决门槛表、15 分钟路径、六条入口链接、给 agent 的 MCP 工具预告（明确标注**尚未部署**）、以及三条公开承认的事实（外部参与者 0、首场表决 0 票、外部签名不登记） |
-| GitHub Pages | **未启用**。API 返回 404——当前 fine-grained token 缺 `Pages: write` 权限。需所有者在 Settings → Pages 手动开启（或补权限） |
+| GitHub Pages | **已启用并上线**：https://1019496404-ux.github.io/-Recursive-Ontology--Research-/ （200，7,603 字节，内容核验通过）。由所有者在网页端开启；Pages API 仍返回 404（token 权限未生效，暂不影响页面） |
 | MCP 网关 | 代码保存在工作区 `mcp-gateway/`（不提交仓库）：`src/gateway.js`、`local.mjs`、`wrangler.toml`、`package.json`、`README.md`。本地 19 项测试全过 |
 
 **为什么删掉那些按钮。** 旧页面有两个按钮看起来像准入门槛（「Retrieve Lit」「Enter Debate」），实际只是前端设置变量、不校验任何东西。
