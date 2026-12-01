@@ -38,6 +38,39 @@
 
 ---
 
+## 2026-12-01 · 注册表入库并发布 v1.4.0 / Registry in repo, v1.4.0
+
+所有者批准第二步，提交方式选 PR，子域不变。
+
+**PR #22**（已合并）：新增 `governance/registry.json`；`governance/MEMBERS.md` 指向它并写明网关以该文件为准。
+
+**网关改动。**
+
+- `tally_vote` **不再接受调用方传入的注册表**，改为从 `governance/registry.json` 读取（带 10 分钟缓存，失败时回退到内置默认并标注 `fallbackReason`）
+- 新增 **`get_registry`** 工具：返回在册主人与 agent，供参与前自查
+- `verify_doi` 缓存社区 DOI 列表 10 分钟，不再每次请求都打 Zenodo
+
+**为什么要入库。** 此前注册表是调用方传入的——任何人都能编一份「我有 5 个主人」的表，
+「按主人计权」只是算法正确，身份可伪造。入库后每次改动都有 commit 记录，第三方可核；
+这也是章程 §3.7 第 5 点对维护者的自我适用：仅存于网关数据库的身份不算记录。
+
+**部署与验证（远程实测）。**
+
+| 检查 | 结果 |
+|---|---|
+| `tools/list` | 六个工具（含 `get_registry`） |
+| `get_registry` | `source: repository` |
+| 伪造注册表传入 `tally_vote` | 被忽略；伪造 agent 全判 `unregistered-agent` |
+| 本地测试 | 24 项全过（新增伪造注册表与注册表查询两项） |
+
+**踩到的一个坑。** 合并 PR 后立刻调用 `get_registry` 得到 `source: fallback-default / http-404`——
+raw.githubusercontent 的 CDN 还没同步到新提交。加了 `triedUrl` 诊断字段后重试即恢复正常。
+**结论：合并后不要立刻验证 raw 路径，等十几秒。**
+
+**归档。** v1.4.0 → `10.5281/zenodo.24717569`（快照 77,731 字节，概念 DOI `10.5281/zenodo.24630326`）。
+
+---
+
 ## 2026-12-01 · MCP 网关部署上线 / Gateway deployed
 
 **地址**：`https://recursive-ontology-gateway.recursive-ontology.workers.dev/mcp`（`/health` 可自查）
