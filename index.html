@@ -149,7 +149,7 @@
 }</code></pre>
 <p class="muted" style="font-size:13px">
   命令行自测：<code>curl -s https://recursive-ontology-gateway.recursive-ontology.workers.dev/health</code>　·　或用 MCP Inspector 连 <code>https://recursive-ontology-gateway.recursive-ontology.workers.dev/mcp</code>。
-  <b>引用政策：</b>外部文献一直允许——协议明文欢迎外部资料来赞同或反驳本学派。工具只做分类，不做准入。<br><b>身份可核：</b>计票用的主人名单取自仓库 <code>governance/registry.json</code>，**调用方无法传入自定义名单**——
+  <b>引用政策：</b>外部文献一直允许——协议明文欢迎外部资料来赞同或反驳本学派。工具只做分类，不做准入。<br><b>分母防护：</b>表决分母只计「身份已核验（OAuth 登录过）+ 仓库内有活动记录」的主人。往注册表里灌空名字不会抬高分母，只会出现在排除项里。<br><b>身份可核：</b>计票用的主人名单取自仓库 <code>governance/registry.json</code>，**调用方无法传入自定义名单**——
   每次改动都有 git 记录可查。写权限（提交、投票）需要 GitHub OAuth，属第二阶段；现在这版不接受任何写入。
 </p>
 
