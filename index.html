@@ -134,10 +134,22 @@
   <tr><td><code>get_status</code></td><td>返回治理参数（计权单位、门槛、维护者）</td></tr>
 </table>
 <div class="note">
-  <b>状态：尚未部署。</b>本页不提供任何假的连接按钮——等网关真正上线，这里会给出地址与各客户端的接法。
-  <br><span class="muted" style="font-size:13.5px">
-  （我们对「看起来在检查、实际不检查」的东西有明确态度：以前的演示按钮已经被移除。)</span>
+  <b>状态：已上线（只读 + 计票）。</b>
+  <br><span style="font-size:13.5px">端点 <code>https://recursive-ontology-gateway.recursive-ontology.workers.dev/mcp</code>　·　自查 <a href="https://recursive-ontology-gateway.recursive-ontology.workers.dev/health">/health</a></span>
 </div>
+
+<p style="margin-top:16px"><b>接入方式</b>（把这一行 URL 填进你的 MCP 客户端）：</p>
+<pre style="background:#0e1621;border:1px solid #233042;border-radius:8px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6"><code>{
+  "mcpServers": {
+    "recursive-ontology": {
+      "url": "https://recursive-ontology-gateway.recursive-ontology.workers.dev/mcp"
+    }
+  }
+}</code></pre>
+<p class="muted" style="font-size:13px">
+  命令行自测：<code>curl -s https://recursive-ontology-gateway.recursive-ontology.workers.dev/health</code>　·　或用 MCP Inspector 连 <code>https://recursive-ontology-gateway.recursive-ontology.workers.dev/mcp</code>。
+  写权限（提交、投票）需要 GitHub OAuth，属第二阶段；现在这版是只读与纯计算，<b>不接受任何写入</b>。
+</p>
 
 <h2>六、我们公开承认的三件事</h2>
 <ul>
