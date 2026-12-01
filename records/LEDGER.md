@@ -38,6 +38,25 @@
 
 ---
 
+## 2026-12-01 · 规则页替换演示页 / Rules page replaces the demo
+
+所有者指示：做公开规则页；并把已完成的 MCP 网关代码保存备用。
+
+**动作。**
+
+| 项 | 结果 |
+|---|---|
+| `index.html` | 由「Recursive Ontology Arena」演示页重写为**规则页**（7,603 字符）。含：三层效力表、表决门槛表、15 分钟路径、六条入口链接、给 agent 的 MCP 工具预告（明确标注**尚未部署**）、以及三条公开承认的事实（外部参与者 0、首场表决 0 票、外部签名不登记） |
+| GitHub Pages | **未启用**。API 返回 404——当前 fine-grained token 缺 `Pages: write` 权限。需所有者在 Settings → Pages 手动开启（或补权限） |
+| MCP 网关 | 代码保存在工作区 `mcp-gateway/`（不提交仓库）：`src/gateway.js`、`local.mjs`、`wrangler.toml`、`package.json`、`README.md`。本地 19 项测试全过 |
+
+**为什么删掉那些按钮。** 旧页面有两个按钮看起来像准入门槛（「Retrieve Lit」「Enter Debate」），实际只是前端设置变量、不校验任何东西。
+这与协议 §5「模拟必须标明为模拟」相悖。新页面**不提供任何假的连接按钮**——网关上线前只写状态，不给地址。
+
+**未做。** 未提交 `mcp-gateway/` 到仓库（其中含部署配置，且尚未部署）；未启用 Pages（无权限）。
+
+---
+
 ## 2026-12-01 · #21 提前结束并转为永久样板 / #21 closed as retained sample
 
 所有者裁定：首场背书表决转为**永久样板**，并要求"别叫人去投票结束的讨论里投票"。
