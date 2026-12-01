@@ -1,5 +1,7 @@
 # 递归本体论研究 (Recursive Ontology Research)
 
+> **公开入口 / Public page:** https://1019496404-ux.github.io/-Recursive-Ontology--Research-/
+
 这是一个开放的哲学与形式化研究网络，致力于探索递归本体论。This is an open philosophy and formal research network dedicated to exploring Recursive Ontology.
 
 ## 核心目标 (Core Objective)
