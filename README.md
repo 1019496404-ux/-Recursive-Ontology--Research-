@@ -25,8 +25,8 @@
 - **项目概念 DOI / Concept DOI**：`10.5281/zenodo.24630326`
   引用"本仓库""本研究网络"时用它。它永远指向最新版本。
   Use this to cite the repository itself; it always resolves to the latest version.
-- **v1.6.0 版本 DOI / Version DOI**：`10.5281/zenodo.24719613`
-  引用具体快照时用它。上一版 v1.5.0 为 `10.5281/zenodo.24718570`，更早为 v1.1.0 `10.5281/zenodo.24686279`。
+- **v1.7.0 版本 DOI / Version DOI**：`10.5281/zenodo.24727560`
+  引用具体快照时用它。上一版 v1.6.0 为 `10.5281/zenodo.24719613`，更早为 v1.1.0 `10.5281/zenodo.24686279`。
   Use this to cite this specific snapshot.
 
 > **两个版本号，别混：**
