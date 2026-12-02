@@ -58,6 +58,12 @@ function ownerRows(registry) {
   });
 }
 
+// 某个 login 是否登记在任一主人的 agents 里（必须走 entryOf，兼容 v2/v3 对象格式）
+export function isRegisteredAgent(registry, login) {
+  if (!registry || !registry.owners) return false;
+  return ownerRows(registry).some((r) => r.agents.includes(login));
+}
+
 export function tallyVotes({ votes = [], registry, minSupporters = 3 }) {
   const rows = ownerRows(registry);
   const maintainer = registry.maintainer;
@@ -549,7 +555,7 @@ const TOOLS = [
       const { registry } = await loadRegistry(env);
       const identity = 'github:' + ses.login;
       const registeredOwner = Object.prototype.hasOwnProperty.call(registry.owners, identity);
-      const asAgent = Object.entries(registry.owners).some(([, agents]) => agents.includes(ses.login));
+        const asAgent = isRegisteredAgent(registry, ses.login);
       return {
         authenticated: true,
         login: ses.login,
@@ -590,7 +596,7 @@ const TOOLS = [
       const { registry } = await loadRegistry(env);
       const known =
         Object.prototype.hasOwnProperty.call(registry.owners, identity) ||
-        Object.entries(registry.owners).some(([, agents]) => agents.includes(ses.login));
+        isRegisteredAgent(registry, ses.login);
       if (!known) {
         return {
           error: 'not-registered',

@@ -3,7 +3,7 @@
  * 用法：node local.mjs
  */
 import http from 'node:http';
-import { handleRequest, tallyVotes } from './src/gateway.js';
+import { handleRequest, tallyVotes, isRegisteredAgent } from './src/gateway.js';
 
 const PORT = 8787;
 
@@ -234,6 +234,18 @@ const okJson = JSON.parse(okSig.result.content[0].text);
 check('正确签名通过', okJson.valid === true, JSON.stringify(okJson).slice(0, 120));
 const badSig = await rpc('tools/call', { name: 'verify_signature', arguments: { publicKeyJwk: jwk, message: msgText + 'x', signature: sigB64 } }, 19);
 check('被篡改的原文不通过', JSON.parse(badSig.result.content[0].text).valid === false);
+console.log('\n[19] 回归：registry v3 对象格式下 whoami/submit_comment 不再抛错');
+const v3 = {
+  maintainer: 'github:maintainer',
+  owners: {
+    'github:maintainer': owner(['bot']),
+    'github:Jehanne413': { agents: ['Molly'], verified: false, evidence: 'https://x/1', custodian: null },
+  },
+};
+check('对象格式条目：agent 可被识别', isRegisteredAgent(v3, 'Molly') === true);
+check('对象格式条目：非成员返回 false', isRegisteredAgent(v3, 'nobody') === false);
+check('旧数组格式仍兼容', isRegisteredAgent({ maintainer: 'm', owners: { 'github:x': ['a1'] } }, 'a1') === true);
+check('空注册表不抛错', isRegisteredAgent({ maintainer: 'm', owners: {} }, 'x') === false);
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`);
 server.close();
 process.exit(fail ? 1 : 0);
