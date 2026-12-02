@@ -87,7 +87,11 @@ KV 命名空间 `ros-gateway-sessions` 存两类东西：OAuth 会话（`sess:*`
 | `owner-not-countable` | 主人未核验或无活动证据 | 补 OAuth 登录或补 evidence |
 | 我们的论文被判 `external` | 社区列表接口失败 | 已改为逐条查记录；查 `zenodoStatus` |
 
-## 七、待办
+## 七、源码位置
 
-源码 `mcp-gateway/` 尚未入仓：`src/gateway.js`、`local.mjs`（本地断言）、`README.md`。
-入仓前须确认不含任何密钥（当前代码只从 env 读，不含密钥）。
+- `mcp-gateway/src/gateway.js` — 运行时（JSON-RPC、九个工具、按主人计权、OAuth、分母防护）
+- `mcp-gateway/local.mjs` — 本地断言，35 项，不需要任何客户端或 Cloudflare
+- `mcp-gateway/README.md` — 设计与安全边界
+
+本地自检：`cd mcp-gateway && node local.mjs`
+
