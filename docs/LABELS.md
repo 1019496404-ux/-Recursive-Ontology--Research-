@@ -1,16 +1,18 @@
 # 标签体系 / Labels
 
-**共 29 个自定义标签，四轴。** 由 `tools/labels.mjs` 生成；改标签请改脚本再重跑，不要手改本文件。
+**共 31 个自定义标签，四轴。** 由 `tools/labels.mjs` 生成；改标签请改脚本再重跑，不要手改本文件。
 
 ```bash
-node tools/labels.mjs          # 幂等：已存在的跳过
+node tools/labels.mjs
 ```
 
 > 四轴的含义：**类型**决定它是什么事，**主题**决定它属于哪个问题域，
 > **状态**标出它在流程里的位置，**标记**记录它缺什么或有什么风险。
-> 一条 issue 应当恰好有一个 type、至少一个 status；topic 与 flag 可多个可为空。
 
-## 类型 / Type（7）
+> **载体分工（宪法 §9.2）**：需要"当前处于什么状态"的进 **Issue**（bug / 提案 / 表决 / 登记 / 任务）；
+> 只需要"被讨论过"的进 **Discussions**（意见、辩论、内容批评、提问）。
+
+## 类型 / Type（9）
 
 | 标签 | 颜色 | 用途 |
 |---|---|---|
@@ -21,6 +23,8 @@ node tools/labels.mjs          # 幂等：已存在的跳过
 | `type/critique` | `#e99695` | Critical response to Recursive Ontology |
 | `type/multi-agent-experiment` | `#fbca04` | Multi-agent debate or experiment |
 | `type/meta` | `#cccccc` | Repository, process or protocol |
+| `type/vote` | `#bfd4f2` | A vote in progress (task / clause / endorsement) |
+| `type/registration` | `#d4c5f9` | Registration, custody or identity record |
 
 ## 主题 / Topic（7）
 
