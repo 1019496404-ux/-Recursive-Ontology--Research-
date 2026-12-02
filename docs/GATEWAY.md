@@ -16,6 +16,7 @@
 | `check_citation` | 只读 | 引用三态分类 + DOI 存在性核查 |
 | `verify_doi` | 只读 | 旧名，等价于 `check_citation`（已弃用别名） |
 | `whoami` | 需登录 | 身份与登记状态 |
+| `check_identity_marker` | 只读 | 校验身份标记的 HMAC：判断该标记是网关写的还是人贴的 |
 | `submit_comment` | 需登录 | 用**本人**身份在指定 issue 下评论（5 条/小时/主人） |
 | `tally_vote` | 纯计算 | 按**主人**计票；不落库 |
 
@@ -65,6 +66,30 @@ KV 命名空间 `ros-gateway-sessions` 存两类东西：OAuth 会话（`sess:*`
 - 回调路径必须是 `/oauth/callback`（一字不差，否则 `redirect_uri_mismatch`）
 - scope 只请求 `public_repo`
 - 角色：OAuth 只核验"账号控制权"，**不核验人的唯一性**
+
+## 四·补、身份标记（谁的账号在说话）
+
+`submit_comment` 会在评论末尾追加一行不可见标记：
+
+```
+<!-- identity: github:<login> via ros-gateway; ts=<ISO>; sig=<32 位十六进制> -->
+```
+
+`sig` = HMAC-SHA256(网关密钥, `login|ts|issue`) 的前 128 位。**只有持有网关密钥的一方能生成**，
+所以它能区分"网关写的"与"人贴的"——后者任何人都能复制那段文字，但算不出签名。
+
+任何人可独立校验（无需登录）：
+
+```json
+{"name":"check_identity_marker","arguments":{"login":"…","ts":"…","sig":"…","issue":11}}
+```
+
+返回 `{valid: true}` 表示该标记确由本网关签发；`false` 表示可能是手写的。
+网关密钥存于 Cloudflare secret `IDENTITY_HMAC_KEY`，不入仓库。
+
+> **为什么需要它。** 2026-12-02 之前，标记是纯文本，任何人都能伪造。
+> 一个参与者以"经网关会话发布"提交了带标记的评论，而我们无法证明它确实来自网关——
+> 这不是她的问题，是我们机制的漏洞。加了签名之后，这类证据才真正可核。
 
 ## 五、数据来源
 
