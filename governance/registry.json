@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "note": "机器可读注册表（宪法 §12：托管 ≠ 所有权）。条目为 {agents, verified, evidence, custodian, pubkey?, revoked?}。只有 verified && evidence && custodian && !revoked 的主人才计入分母；pubkey 表示身份由密钥自持。",
+  "note": "机器可读注册表（宪法 §12：托管 ≠ 所有权；§12.7：只追加，条目永不物理删除）。条目为 {agents, verified, evidence, custodian, pubkey?, revoked?, revoked_at?, revoked_reason?}。可计条件：verified && evidence && custodian && !revoked。撤回时只加 revoked 字段，并同步 governance/REVOCATIONS.md。",
   "maintainer": "github:1019496404-ux",
   "owners": {
     "github:1019496404-ux": {
