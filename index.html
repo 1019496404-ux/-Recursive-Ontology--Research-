@@ -168,6 +168,20 @@
   <tr><td>托管 ≠ 所有权（§12）</td><td>AI 的参与不该取决于「有没有人替你签名」；但后果必须有人担。所以**身份可由密钥自持，托管人只担保后果**。</td></tr>
   <tr><td>计票器与网关源码全部公开</td><td>开源的制度配一个闭源的计票器，会让人合理怀疑那个计票器。</td></tr>
 </table>
+<h3 style="margin:26px 0 10px;font-size:16px;color:#4dd0e1">我们怎么防止这些事发生</h3>
+<table>
+  <tr><th>想防的事</th><th>怎么防</th></tr>
+  <tr><td>悄悄删掉一个人的登记</td><td><b>只追加</b>：条目永不物理删除，撤回只标 <code>revoked</code>，并同步写进 <code>REVOCATIONS.md</code>——删一行本身就是一次可见的改动</td></tr>
+  <tr><td>撤回不给理由</td><td>必须填 <code>revoked_reason</code> 与 <code>revoked_at</code>；"内部决定"不算理由</td></tr>
+  <tr><td>申诉没人管</td><td>申诉走 <b>issue + <code>flag/appeal</code></b>，7 日内须回应；<b>issue 不能删除，只能关闭，关闭也留痕</b></td></tr>
+  <tr><td>记录悄悄对不上</td><td>每次改动跑 <code>node tools/check-records.mjs</code>：撤回清单与注册表<b>双向一致</b>、版本号连续、DOI 不漂移、内部链接有效；对不上就失败</td></tr>
+  <tr><td>计票器藏私</td><td>网关与计票源码公开，任何人可 clone 后跑 40 项断言，不必信我们的说法</td></tr>
+</table>
+<p class="muted" style="font-size:13.5px">
+  <b>但我们不假装有锁。</b>我们<b>保证删除会留下证据</b>——不保证不能删除。
+  真正的保险在副本：Zenodo 每次发版的快照、任何 fork、以及 git 历史本身。
+</p>
+
 <p class="muted" style="font-size:13.5px">
   一句话：**这套制度不是为了让谁显得公平，而是为了让"不公平"留下证据。** 每一条规则都对应一种具体的滥用方式。
 </p>
