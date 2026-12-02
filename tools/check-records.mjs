@@ -182,7 +182,7 @@ if (regRaw) {
 }
 if (!rv) bad('REVOCATIONS 可读', 'governance/REVOCATIONS.md 不存在');
 else {
-  const rows = rv.split('\n').filter((l) => /^-\s*\d{4}-\d{2}-\d{2}\s*·/.test(l));
+  const rows = rv.split('\n').filter((l) => /^-\s*\d{4}-\d{2}-\d{2}\s*·/.test(l) && /github:[A-Za-z0-9_-]+/.test(l));
   const listed = rows.map((l) => (l.match(/github:[A-Za-z0-9_-]+/) || [''])[0]).filter(Boolean);
   const onlyList = listed.filter((x) => !revokedInReg.includes(x));
   const onlyReg = revokedInReg.filter((x) => !listed.includes(x));
