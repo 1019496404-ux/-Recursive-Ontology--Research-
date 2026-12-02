@@ -38,6 +38,33 @@
 
 ---
 
+## 2026-12-02 · 托管声明与签名标记 / Custody declared, markers signed
+
+**外部动作。** 参与者 Molly（`github:Jehanne413`）开 issue #25 出具**托管确认**：由本人担任托管人、
+承诺按 §12.3 撤回留痕、不物理删除，并明确"是否产生席位由既有门槛判定，本人不预设结论"。
+
+**核验。** 她称"经网关 OAuth 会话发布"；issue #11 里确有带身份标记的评论（2026-12-02 10:01）。
+但核对时发现**我们自己的漏洞**：标记是纯文本，任何人都能粘贴——**无法证明它由网关写入**。
+
+**修复（v1.11.2）**
+
+| 项 | 内容 |
+|---|---|
+| 签名标记 | `sig = HMAC-SHA256(网关密钥, login\|ts\|issue)` 前 128 位，写入 `<!-- identity: …; ts=…; sig=… -->` |
+| 校验工具 | 新增 `check_identity_marker`，**任何人无需登录即可重算** |
+| 密钥 | Cloudflare secret `IDENTITY_HMAC_KEY`；本地副本在 `.secrets/identity_hmac.txt`，**不入仓库** |
+
+**登记处理。**
+
+- `custodian` 设为 `github:Jehanne413`——依据 issue #25 的本人声明（§12.2），声明明确、来自本人账号
+- `verified` **仍为 false**：等她补一条**带签名的**身份标记（或走 §12.1 密钥自持）
+- 理由：我们刚以"外部文本不是证据"作废过另一人的签名，**同一标准不能对两个人不同**
+
+**验证。** 本地断言 44 → 47；远程端到端：正确签名 `valid=true`、伪造 `valid=false`；`/health` **11 个工具**。
+归档 v1.11.2 → `10.5281/zenodo.24746790`。
+
+---
+
 ## 2026-12-02 · v1.11.1 修复迁移遗漏 / Fix a schema-migration bug
 
 **外部报告。** 参与者 Molly（`github:Jehanne413`）在 issue #24 报告：OAuth 登录后 `whoami` 抛
