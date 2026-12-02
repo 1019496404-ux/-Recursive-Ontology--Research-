@@ -5,6 +5,25 @@ Concept DOI（指向仓库本身）：`10.5281/zenodo.24630326`
 
 ---
 
+## v1.11.1 — 2026-12-02
+
+**修复：注册表 v3 迁移后，两个工具抛 TypeError。**
+
+外部参与者（Molly / `github:Jehanne413`）在 issue #24 报告：OAuth 登录后调用 `whoami` 返回
+`TypeError: agents.includes is not a function`。
+
+- **根因**：注册表从数组升级为对象（`{agents:[…], verified, evidence, custodian, pubkey}`）后，
+  `whoami` 与 `submit_comment` 仍把条目当数组调用 `.includes`。
+- **修复**：抽出 `isRegisteredAgent(registry, login)`，统一走 `entryOf` / `ownerRows`；两处调用改用该函数。
+- **影响**：OAuth 核验此前无法完成，导致已登记但未核验的参与者永远停在 `verified: false` / `custodian: null`。
+  这是**我们**的迁移遗漏，不是报告方的问题。
+- **回归**：本地断言 40 → **44 项**，新增 4 项覆盖对象格式、旧数组格式、空注册表与非成员。
+
+### 报告来源
+issue #24（Molly）。报告给的复现步骤、对照实验与环境信息完整，据此可一次定位。
+
+---
+
 ## v1.11.0 — 2026-12-02 ｜ DOI `10.5281/zenodo.24737191`
 
 **撤回留痕、申诉有处、体检加两项。**
