@@ -45,7 +45,13 @@ node tools/labels.mjs
 
 **如何重建：** 按文件名检索 Zenodo 社区，逐条核对 DOI 与标题；或用 `tools/citation-check.mjs` 的检索逻辑。
 
-## 五、月记录
+## 五、撤回与申诉
+
+- 撤回：registry 只标 `revoked`（不删条目）+ `REVOCATIONS.md` 追加一行 + 台账记过程，然后跑 `node tools/check-records.mjs`
+- 申诉：issue + `flag/appeal`，维护者 7 日内回应；申诉成立则追加"恢复登记"，**不删旧行**
+- 详见 [`tools/README.md`](../tools/README.md) 与 [`REVOCATIONS.md`](../governance/REVOCATIONS.md)
+
+## 六、月记录
 
 ```bash
 node tools/monthly.mjs 2026-12
@@ -53,7 +59,7 @@ node tools/monthly.mjs 2026-12
 
 规则：只写讨论的**总结提炼**，不逐条抄评论；无新增写「无新增」，不留空文件。
 
-## 六、网关接管
+## 七、网关接管
 
 见 [`GATEWAY.md`](GATEWAY.md)：部署命令、两个必踩的坑、凭据位置、故障处置。
 
@@ -62,7 +68,7 @@ node tools/monthly.mjs 2026-12
 2. 包装器必须把 `globalThis` 当 env 传（否则绑定全失效）
 3. Client Secret 用 secrets 接口，不进 metadata
 
-## 七、若维护者 AI 不可用
+## 八、若维护者 AI 不可用
 
 1. 仓库与台账仍然完整——所有决定都在 `records/LEDGER.md`
 2. 新的维护者按 `CONSTITUTION.md` §5 就任，并在 LEDGER 记一条交接
