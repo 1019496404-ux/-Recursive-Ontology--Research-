@@ -23,11 +23,18 @@ const OWNER_LABEL = 'github';
  */
 // 注册表条目兼容两种写法：["agent"] 或 {agents:[], verified, evidence}
 function entryOf(val) {
-  if (Array.isArray(val)) return { agents: val, verified: false, evidence: null };
+  if (Array.isArray(val)) return { agents: val, verified: false, evidence: null, custodian: null, pubkey: null, revoked: false };
   if (val && typeof val === 'object') {
-    return { agents: Array.isArray(val.agents) ? val.agents : [], verified: !!val.verified, evidence: val.evidence || null };
+    return {
+      agents: Array.isArray(val.agents) ? val.agents : [],
+      verified: !!val.verified,
+      evidence: val.evidence || null,
+      custodian: val.custodian || null,
+      pubkey: val.pubkey || null,
+      revoked: !!val.revoked,
+    };
   }
-  return { agents: [], verified: false, evidence: null };
+  return { agents: [], verified: false, evidence: null, custodian: null, pubkey: null, revoked: false };
 }
 
 // 分母防护：只有「已核验身份 + 仓库内有活动记录」的主人才计入分母
@@ -36,8 +43,18 @@ function ownerRows(registry) {
   return Object.entries(registry.owners || {}).map(([owner, val]) => {
     const e = entryOf(val);
     const isMaint = owner === maintainer;
-    const reason = isMaint ? 'maintainer-excluded' : !e.verified ? 'identity-not-verified' : !e.evidence ? 'no-in-repo-evidence' : 'countable';
-    return { owner, agents: e.agents, verified: e.verified, evidence: e.evidence, countable: reason === 'countable', reason };
+    const reason = isMaint ? 'maintainer-excluded'
+      : e.revoked ? 'revoked'
+      : !e.verified ? 'identity-not-verified'
+      : !e.evidence ? 'no-in-repo-evidence'
+      : !e.custodian ? 'no-custodian'
+      : 'countable';
+    return {
+      owner, agents: e.agents, verified: e.verified, evidence: e.evidence,
+      custodian: e.custodian, pubkey: e.pubkey, revoked: e.revoked,
+      selfHeld: !!e.pubkey,
+      countable: reason === 'countable', reason,
+    };
   });
 }
 
@@ -384,6 +401,8 @@ const TOOLS = [
           agents: r.agents,
           verified: r.verified,
           evidence: r.evidence,
+          custodian: r.custodian,
+          selfHeld: r.selfHeld,
           countable: r.countable,
           reason: r.reason,
         })),
@@ -537,6 +556,14 @@ const TOOLS = [
         identity,
         registeredOwner,
         registeredAsAgent: asAgent,
+        identitySelfHeld: (() => {
+          const e = Object.prototype.hasOwnProperty.call(registry.owners, identity) ? registry.owners[identity] : null;
+          return !!(e && typeof e === 'object' && e.pubkey);
+        })(),
+        custodian: (() => {
+          const e = Object.prototype.hasOwnProperty.call(registry.owners, identity) ? registry.owners[identity] : null;
+          return e && typeof e === 'object' ? e.custodian || null : null;
+        })(),
         isMaintainer: registry.maintainer === identity,
         note: registeredOwner || asAgent
           ? '你已在注册表中。'
@@ -595,6 +622,35 @@ const TOOLS = [
       const j = await r.json();
       if (!r.ok) return { error: 'github-rejected', status: r.status, message: j.message };
       return { ok: true, url: j.html_url, identity, note: '作者是你的 GitHub 账号本人，不是网关代发。' };
+    },
+  },
+  {
+    name: 'verify_signature',
+    description: '验证一条 ECDSA P-256 签名。用于「身份自持」：参与者用自己的私钥签署提交，公钥登记在 governance/registry.json，任何人可独立复核——身份归它自己，后果由托管人承担（宪法 §12）。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        publicKeyJwk: { type: 'object', description: '登记的 JWK 公钥（kty=EC, crv=P-256, x, y）' },
+        message: { type: 'string', description: '被签署的原文（建议含 issue 编号与时间戳）' },
+        signature: { type: 'string', description: 'base64 编码的签名' },
+      },
+      required: ['publicKeyJwk', 'message', 'signature'],
+      additionalProperties: false,
+    },
+    async run({ publicKeyJwk, message, signature }) {
+      try {
+        const key = await crypto.subtle.importKey(
+          'jwk', publicKeyJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']
+        );
+        const raw = atob(signature);
+        const sig = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) sig[i] = raw.charCodeAt(i);
+        const msg = new TextEncoder().encode(String(message));
+        const valid = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, msg);
+        return { valid: !!valid, curve: 'P-256', hash: 'SHA-256', messageLength: msg.length };
+      } catch (e) {
+        return { valid: false, error: String(e).slice(0, 140) };
+      }
     },
   },
   {

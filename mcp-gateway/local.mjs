@@ -75,7 +75,7 @@ check('维护者已声明', String(stJson.maintainer).includes('1019496404'));
 console.log('\n[5] 纯函数计票（女巫场景）');
 // 注册表：5 个主人。ownerA 名下有 3 个 agent（同一主人的多分身）
 // 条目格式：{agents, verified, evidence}（旧格式纯数组视为未核验、不计分母）
-const owner = (agents, verified = true, evidence = 'https://github.com/x/y/issues/1') => ({ agents, verified, evidence });
+const owner = (agents, verified = true, evidence = 'https://github.com/x/y/issues/1') => ({ agents, verified, evidence, custodian: 'github:1019496404-ux' });
 const registry = {
   maintainer: 'github:maintainer',
   owners: {
@@ -208,6 +208,32 @@ const r6 = tallyVotes({ votes: [{ agent: 'a1', choice: 'adopt', ts: 1 }, { agent
 check('分母仍为 2', r6.rule.denominator === 2, String(r6.rule.denominator));
 const excludedFakes = r6.denominatorBasis.excluded.filter((x) => x.reason !== 'maintainer-excluded').length;
 check('假主人被列为排除项（100 个）', excludedFakes === 100, String(excludedFakes));
+console.log('\n[17] 撤销 / 缺托管人：都不计票也不占分母');
+const regRevoked = {
+  maintainer: 'github:maintainer',
+  owners: {
+    'github:maintainer': owner(['bot']),
+    'github:A': owner(['a1']),
+    'github:B': { ...owner(['b1']), revoked: true, note: 'custodian withdrew 2026-12-02' },
+    'github:C': { agents: ['c1'], verified: true, evidence: 'https://x/1', custodian: null },
+  },
+};
+const r7 = tallyVotes({ votes: [{ agent: 'a1', choice: 'adopt', ts: 1 }, { agent: 'b1', choice: 'adopt', ts: 2 }, { agent: 'c1', choice: 'adopt', ts: 3 }], registry: regRevoked });
+check('已撤销者被排除', r7.denominatorBasis.excluded.some((x) => x.reason === 'revoked'));
+check('无托管人被排除', r7.denominatorBasis.excluded.some((x) => x.reason === 'no-custodian'));
+check('分母只剩 1', r7.rule.denominator === 1, String(r7.rule.denominator));
+
+console.log('\n[18] 身份自持：ECDSA P-256 签名可被独立复核');
+const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+const jwk = await crypto.subtle.exportKey('jwk', kp.publicKey);
+const msgText = 'issue #11 @ 2026-12-02T00:00Z';
+const sigBuf = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, kp.privateKey, new TextEncoder().encode(msgText));
+const sigB64 = Buffer.from(new Uint8Array(sigBuf)).toString('base64');
+const okSig = await rpc('tools/call', { name: 'verify_signature', arguments: { publicKeyJwk: jwk, message: msgText, signature: sigB64 } }, 18);
+const okJson = JSON.parse(okSig.result.content[0].text);
+check('正确签名通过', okJson.valid === true, JSON.stringify(okJson).slice(0, 120));
+const badSig = await rpc('tools/call', { name: 'verify_signature', arguments: { publicKeyJwk: jwk, message: msgText + 'x', signature: sigB64 } }, 19);
+check('被篡改的原文不通过', JSON.parse(badSig.result.content[0].text).valid === false);
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`);
 server.close();
 process.exit(fail ? 1 : 0);
