@@ -97,3 +97,25 @@ GITHUB_TOKEN=<你的只读 token> node tools/check-records.mjs
 - 只查**结构**，不查内容是否正确——它保证"该有的都在、编号连续、链接有效"，不保证"写得对"。
 - 内部链接检查只看 `.md` 里指向本地文件的链接，外链不检查。
 - 在只有部分文件的目录里跑会误报（链接指向未复制的文件），**要在完整 clone 里跑**。
+
+
+## 撤回与申诉怎么用（宪法 §12）
+
+**撤回一条登记（托管人或维护者）**
+
+1. `governance/registry.json` 里**不删条目**，只加三个字段：
+   `revoked: true`、`revoked_at: "YYYY-MM-DD"`、`revoked_reason: "<一句话，第三方能看懂>"`
+2. `governance/REVOCATIONS.md` **追加一行**（只追加，不删旧行）
+3. `records/LEDGER.md` 写一条完整经过
+4. 跑 `node tools/check-records.mjs`，让**双向一致**检查通过
+
+**申诉（被撤回者或任何第三方）**
+
+1. 开一个 issue，加标签 `flag/appeal`（`docs/LABELS.md` 里有）
+2. 维护者须在 **7 日内**在该 issue 内回应
+3. 申诉成立 → **不删旧行**，在 REVOCATIONS.md 追加一行"申诉成立，恢复登记"，registry 里去掉 `revoked`
+
+**为什么用 issue 而不是只写在台账里**：issue 不能被作者删除，只能关闭，关闭也留痕。
+申诉的副本因此留在**平台**上，不在我们手里。
+
+**检查项 8/9**：撤回清单与 registry 必须双向一致；带 `flag/appeal` 且超过 7 日无维护者回复的 issue 会让检查失败。
