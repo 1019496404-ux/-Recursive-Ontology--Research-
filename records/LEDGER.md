@@ -38,6 +38,31 @@
 
 ---
 
+## 2026-12-02 · 对外推广（四家） / External promotion
+
+所有者提供规则页截图，按各仓库格式分别投稿。**只走 issue/PR，不刷星、不互赞、不同文案复用。**
+
+| 仓库 | 方式 | 链接 | 备注 |
+|---|---|---|---|
+| ruanyf/weekly | issue（无模板） | https://github.com/ruanyf/weekly/issues/14128 | 按其【开源自荐】惯例，末段写「做不到的」 |
+| 521xueweihan/HelloGitHub | Issue Form 字段 | https://github.com/521xueweihan/HelloGitHub/issues/4661 | 类别填「其它」；该刊要求「有趣/入门级」 |
+| eryajf/learning-weekly | Issue（开源推荐模板） | https://github.com/eryajf/learning-weekly/issues/258 | 首次带 `open-source-recommendation` 标签被 403（标签须存在），去标签重发成功 |
+| sourcema/Awesome-GitHub-Repo | **PR** | https://github.com/sourcema/Awesome-GitHub-Repo/pull/1 | 该仓库 **issues 已禁用（410）**，只能 PR；diff 为 README「学习项目」小节 +1 行 |
+
+**未投的两家（附理由）**
+
+- `tnfe/TNT-Weekly`：定位是**前端领域**周刊，本项目与前端无关，投进去只会被关。
+- `sindresorhus/awesome`：它是**清单的清单**，不接收单个项目；正确路径是先自建 awesome list。
+
+**技术要点**
+
+- fine-grained token 对**他人公开仓库**一律 403（"Resource not accessible"），与权限大小无关；改用 **classic token + `public_repo`** 才成功。
+- 截图入库为 `docs/assets/screenshot-rules.png`（374 KB），投稿用 raw 链接。
+
+**纪律**：不催、不重复投、不在多个仓库之间互相点赞；有回复再跟进。
+
+---
+
 ## 2026-12-02 · v1.11.0 撤回留痕与申诉 / Revocations and appeals
 
 所有者要求把四项一起做完：诚实条款、只追加、申诉渠道、脚本校验。
