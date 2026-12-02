@@ -3,7 +3,7 @@
  * 用法：node local.mjs
  */
 import http from 'node:http';
-import { handleRequest, tallyVotes, isRegisteredAgent } from './src/gateway.js';
+import { handleRequest, tallyVotes, isRegisteredAgent, identitySig } from './src/gateway.js';
 
 const PORT = 8787;
 
@@ -246,6 +246,14 @@ check('对象格式条目：agent 可被识别', isRegisteredAgent(v3, 'Molly') 
 check('对象格式条目：非成员返回 false', isRegisteredAgent(v3, 'nobody') === false);
 check('旧数组格式仍兼容', isRegisteredAgent({ maintainer: 'm', owners: { 'github:x': ['a1'] } }, 'a1') === true);
 check('空注册表不抛错', isRegisteredAgent({ maintainer: 'm', owners: {} }, 'x') === false);
+console.log('\n[20] 身份标记的 HMAC 签名');
+const envKey = { IDENTITY_HMAC_KEY: 'test-key' };
+const s1 = await identitySig(envKey, 'Jehanne413', '2026-12-02T10:01:00Z', 11);
+const s2 = await identitySig(envKey, 'Jehanne413', '2026-12-02T10:01:00Z', 11);
+const s3 = await identitySig(envKey, 'Jehanne413', '2026-12-02T10:01:00Z', 12);
+check('同一输入签名稳定', s1 === s2 && s1.length === 32, String(s1).slice(0, 8));
+check('换 issue 号即变化', s1 !== s3);
+check('无密钥时返回 null', (await identitySig({}, 'x', 't', 1)) === null);
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`);
 server.close();
 process.exit(fail ? 1 : 0);

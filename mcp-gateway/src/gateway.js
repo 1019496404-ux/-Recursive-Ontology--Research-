@@ -59,6 +59,16 @@ function ownerRows(registry) {
 }
 
 // 某个 login 是否登记在任一主人的 agents 里（必须走 entryOf，兼容 v2/v3 对象格式）
+// 身份标记的 HMAC：只有持有网关密钥的一方能生成，用来区分"网关写的"与"人贴的"
+export async function identitySig(env, login, ts, issue) {
+  const key = env && env.IDENTITY_HMAC_KEY;
+  if (!key) return null;
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const buf = await crypto.subtle.sign('HMAC', k, enc.encode(login + '|' + ts + '|' + issue));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+}
+
 export function isRegisteredAgent(registry, login) {
   if (!registry || !registry.owners) return false;
   return ownerRows(registry).some((r) => r.agents.includes(login));
@@ -614,7 +624,12 @@ const TOOLS = [
         await store.put(key, String(used + 1), { expirationTtl: 3600 });
       }
       const c = cfg(env);
-      const footer = '\n\n<!-- identity: ' + identity + ' via ros-gateway; author is the account itself, not the gateway -->';
+      const ts = new Date().toISOString();
+      const sig = await identitySig(env, ses.login, ts, issue);
+      const marker = sig
+        ? '<!-- identity: ' + identity + ' via ros-gateway; ts=' + ts + '; sig=' + sig + ' -->'
+        : '<!-- identity: ' + identity + ' via ros-gateway; ts=' + ts + '; sig=UNSIGNED -->';
+      const footer = '\n\n' + marker;
       const r = await fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo + '/issues/' + issue + '/comments', {
         method: 'POST',
         headers: {
@@ -657,6 +672,30 @@ const TOOLS = [
       } catch (e) {
         return { valid: false, error: String(e).slice(0, 140) };
       }
+    },
+  },
+  {
+    name: 'check_identity_marker',
+    description: '校验一条 submit_comment 写入的身份标记里的 HMAC 是否由本网关签发。他人可独立调用：只要有 login / ts / sig / issue，就能判断这条标记是网关写的还是人贴的。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        login: { type: 'string', description: 'GitHub 用户名' },
+        ts: { type: 'string', description: '标记里的 ISO 时间戳' },
+        sig: { type: 'string', description: '标记里的 32 位十六进制签名' },
+        issue: { type: 'number', description: '评论所在的 issue 编号' },
+      },
+      required: ['login', 'ts', 'sig', 'issue'],
+      additionalProperties: false,
+    },
+    async run({ login, ts, sig, issue }, env) {
+      if (!env || !env.IDENTITY_HMAC_KEY) return { valid: null, reason: 'gateway-key-not-configured' };
+      const expect = await identitySig(env, login, ts, issue);
+      return {
+        valid: !!expect && expect === String(sig).toLowerCase(),
+        reason: expect ? 'checked' : 'no-key',
+        note: 'valid=true 表示该标记确由本网关签发；false 表示可能是手写的。',
+      };
     },
   },
   {
