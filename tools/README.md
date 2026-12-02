@@ -38,3 +38,62 @@ Node 用 DSH 自带的那一个：
 ```
 C:\Users\10194\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\node\bin\node.exe
 ```
+
+
+---
+
+## `check-records.mjs` — 记录完整性检查
+
+**为什么有它。** 2026-12-02 出现过两次「静默丢失」：用字符串替换写文件，锚点不匹配，
+写入函数返回成功（HTTP 200），内容却没改——README 的版本号过时了、CHANGELOG 里五个版本段整个消失。
+**教训：写入成功 ≠ 内容正确。** 这个脚本就是把那次教训变成可执行的检查。
+
+### 怎么跑
+
+```bash
+# 在仓库根目录
+node tools/check-records.mjs
+
+# 机器可读
+node tools/check-records.mjs --json
+
+# 想看帮助
+node tools/check-records.mjs --help
+```
+
+**不需要任何密钥。** 只有想同时核对 GitHub Release 数量时才需要：
+
+```bash
+GITHUB_TOKEN=<你的只读 token> node tools/check-records.mjs
+```
+
+退出码：**0 = 全部通过；1 = 有失败项**（可直接接进 CI）。
+
+### 检查什么（12 项）
+
+| # | 检查 | 抓的是什么错 |
+|---|---|---|
+| 1 | CHANGELOG 可读 | 文件被误删或改名 |
+| 2 | 每节都有 DOI | 发版后忘了回填归档 DOI |
+| 3 | 版本从新到旧、无重复 | 插入位置错、重复加段 |
+| 4 | 主版本内次版本号连续 | **某一段被静默丢失**（本次事故） |
+| 5 | LEDGER 可读 | 台账缺失 |
+| 6 | LEDGER 无重复条目 | 同一条记录写了两遍 |
+| 7 | registry 结构合法 | 条目缺 `custodian` / `verified` / `evidence`，或还在用旧数组格式 |
+| 8 | 宪法有版本号 | 改了宪法忘改版本 |
+| 9 | 宪法含托管条款（§12） | 关键条款被误删 |
+| 10 | README 版本 DOI 与 CHANGELOG 一致 | **版本号漂移**（本次事故） |
+| 11 | 内部 Markdown 链接完整 | 移动文件后链接失效 |
+| 12 | CHANGELOG 版本数 == Release 数（可选） | 发了版没记，或记了没发 |
+
+### 什么时候跑
+
+- **每次改完记录文件之后**（CHANGELOG / LEDGER / registry / 宪法 / README）
+- **发版之前**（作为发版前置条件）
+- 接进 CI 后，PR 会自动跑
+
+### 已知限制
+
+- 只查**结构**，不查内容是否正确——它保证"该有的都在、编号连续、链接有效"，不保证"写得对"。
+- 内部链接检查只看 `.md` 里指向本地文件的链接，外链不检查。
+- 在只有部分文件的目录里跑会误报（链接指向未复制的文件），**要在完整 clone 里跑**。
