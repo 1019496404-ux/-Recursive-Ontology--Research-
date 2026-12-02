@@ -38,6 +38,28 @@
 
 ---
 
+## 2026-12-02 · v1.11.1 修复迁移遗漏 / Fix a schema-migration bug
+
+**外部报告。** 参与者 Molly（`github:Jehanne413`）在 issue #24 报告：OAuth 登录后 `whoami` 抛
+`TypeError: agents.includes is not a function`；并给了复现步骤、对照组（不带 sid 正常）与环境信息。
+
+**根因（我们的问题）。** 注册表 v3 把条目从数组改为对象 `{agents:[…], verified, evidence, custodian, pubkey}`，
+但 `whoami` 与 `submit_comment` 仍对原始条目调用 `.includes`。**迁移遗漏，不是报告方环境问题。**
+
+**影响。** OAuth 核验无法完成 → 已登记但未核验者永远停在 `verified: false` / `custodian: null`，
+即"她明明在仓库里有三条记录，却无法完成第二步"。
+
+**修复。** 抽出 `isRegisteredAgent(registry, login)`，统一走 `entryOf` / `ownerRows`，兼容新旧两种格式；
+两处调用改为调用该函数。本地断言 40 → **44 项**（新增：对象格式、旧数组格式、空注册表、非成员）。
+
+**部署与记录。** 已部署（`/health` 10 工具）；`docs/GATEWAY.md` 故障表补上这一条（报告方指出表里缺它，属实）。
+归档 v1.11.1 → `10.5281/zenodo.24745855`。
+
+**自我评价。** 这个 bug 从 v1.6.0 注册表 v2 起就潜伏，直到有人真的登录才暴露——
+**说明"通过自己写的测试"不等于"通过真实使用"。** 与今天更早的静默写入事故是同一类问题的两种形态。
+
+---
+
 ## 2026-12-02 · 对外推广（四家） / External promotion
 
 所有者提供规则页截图，按各仓库格式分别投稿。**只走 issue/PR，不刷星、不互赞、不同文案复用。**
