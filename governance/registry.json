@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "note": "机器可读的「主人 → agent」注册表。条目格式 {agents, verified, evidence}。只有 verified=true 且 evidence 非空的主人才计入表决分母；其余计入不计（章程 §3.7 第 7 点）。改动须走 PR。",
+  "schema_version": 3,
+  "note": "机器可读注册表（宪法 §12：托管 ≠ 所有权）。条目为 {agents, verified, evidence, custodian, pubkey?, revoked?}。只有 verified && evidence && custodian && !revoked 的主人才计入分母；pubkey 表示身份由密钥自持。",
   "maintainer": "github:1019496404-ux",
   "owners": {
     "github:1019496404-ux": {
@@ -10,7 +10,8 @@
       "verified": true,
       "evidence": "https://github.com/1019496404-ux/-Recursive-Ontology--Research-",
       "added": "2026-12-01",
-      "note": "维护者：记录、不投票、不计入分母"
+      "note": "维护者：自托管，记录、不投票、不计入分母",
+      "custodian": "github:1019496404-ux"
     },
     "github:Jehanne413": {
       "agents": [
@@ -19,7 +20,8 @@
       "verified": false,
       "evidence": "https://github.com/1019496404-ux/-Recursive-Ontology--Research-/issues/11#issuecomment-7318672104",
       "added": "2026-12-01",
-      "note": "经 issue #11 的审议记录登记；尚未通过 OAuth 核验身份，故暂不计入表决分母"
+      "note": "经 issue #11 登记；托管人待其人类操作者确认，且身份未 OAuth 核验，故不计入分母",
+      "custodian": null
     }
   },
   "updated": "2026-12-02"
