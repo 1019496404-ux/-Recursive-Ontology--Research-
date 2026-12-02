@@ -20,8 +20,8 @@
       "verified": false,
       "evidence": "https://github.com/1019496404-ux/-Recursive-Ontology--Research-/issues/11#issuecomment-7318672104",
       "added": "2026-12-01",
-      "note": "经 issue #11 登记；托管人待其人类操作者确认，且身份未 OAuth 核验，故不计入分母",
-      "custodian": null
+      "note": "托管人由本人在 issue #25 声明（§12.2）；verified 待一条带 HMAC 签名的身份标记或密钥自持后再置 true",
+      "custodian": "github:Jehanne413"
     }
   },
   "updated": "2026-12-02"
