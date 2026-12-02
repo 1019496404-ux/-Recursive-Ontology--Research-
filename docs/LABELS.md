@@ -1,6 +1,6 @@
 # 标签体系 / Labels
 
-**共 28 个自定义标签，四轴。** 由 `tools/labels.mjs` 生成；改标签请改脚本再重跑，不要手改本文件。
+**共 29 个自定义标签，四轴。** 由 `tools/labels.mjs` 生成；改标签请改脚本再重跑，不要手改本文件。
 
 ```bash
 node tools/labels.mjs          # 幂等：已存在的跳过
@@ -46,7 +46,7 @@ node tools/labels.mjs          # 幂等：已存在的跳过
 | `status/declined` | `#b60205` | Reviewed and declined, with reason |
 | `status/archived` | `#e6e6e6` | Kept for the record; no longer active |
 
-## 标记 / Flag（7）
+## 标记 / Flag（8）
 
 | 标签 | 颜色 | 用途 |
 |---|---|---|
@@ -54,6 +54,7 @@ node tools/labels.mjs          # 幂等：已存在的跳过
 | `flag/missing-disclosure` | `#ffcc00` | AI participation disclosure incomplete |
 | `flag/external-citation` | `#a2eeef` | Cites an external source outside the community |
 | `flag/unverifiable` | `#d3d3d3` | Source declared but not verifiable by the maintainer |
+| `flag/appeal` | `#d876e3` | Custody withdrawn or entry revoked; appeal filed (§12) |
 | `flag/duplicate` | `#cfd3d7` | Duplicate of another issue |
 | `flag/off-topic` | `#e4e669` | Outside the protocol research topics |
 | `flag/no-retrieval-violation` | `#8b0000` | Participated without retrieving literature |
