@@ -38,6 +38,29 @@
 
 ---
 
+## 2026-12-02 · v1.9.0 归档与远程复验 / Release verified
+
+**远程复验（VPN 后）**
+
+| 检查 | 结果 |
+|---|---|
+| `/health` | `tools=10`，`oauth=enabled` |
+| 工具清单 | get_status, get_registry, read_doc, list_tasks, check_citation, verify_doi, whoami, submit_comment, **verify_signature**, tally_vote |
+| `verify_signature` | `valid=true, curve=P-256` |
+| `get_registry` | 维护者 `maintainer-excluded`；Molly `identity-not-verified`，`custodian=null` |
+
+**源码已入仓**（提交 `43388c9d`）：`mcp-gateway/src/gateway.js` 与 `local.mjs` 已更新到线上版本——
+他人 clone 后可 `node local.mjs` 直接跑 40 项断言，不必信任线上服务。
+
+**CHANGELOG 清理**：删掉一节过时的 `Unreleased`（写着"写权限待 OAuth"，那是 v1.6.0 之前的事），并入 v1.9.0。
+
+**归档**：v1.9.0 → `10.5281/zenodo.24736138`（122,232 字节）。
+
+**遗留观察**：`get_registry` 对 Molly 只报第一个不满足的条件（`identity-not-verified`），
+未同时列出 `no-custodian`。信息不全但不误导；下次改动时可加 `missing[]` 数组。
+
+---
+
 ## 2026-12-02 · 托管与身份分离（宪法 §12）/ Custody is not ownership
 
 所有者要求把三件事都做掉：① 托管写进宪法；② 允许身份由密钥自持；③ 撤回须给理由并留墓碑 + 可申诉。
