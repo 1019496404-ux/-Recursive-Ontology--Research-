@@ -171,7 +171,57 @@ try {
   bad('内部链接检查', String(e).slice(0, 80));
 }
 
-// ---- 8: 可选，Release 数 ----
+// ---- 8: 撤回清单与 registry 双向一致 ----
+const rv = read('governance/REVOCATIONS.md');
+let revokedInReg = [];
+if (regRaw) {
+  try {
+    const R = JSON.parse(regRaw);
+    for (const [k, v] of Object.entries(R.owners || {})) if (v && typeof v === 'object' && v.revoked) revokedInReg.push(k);
+  } catch {}
+}
+if (!rv) bad('REVOCATIONS 可读', 'governance/REVOCATIONS.md 不存在');
+else {
+  const rows = rv.split('\n').filter((l) => /^-\s*\d{4}-\d{2}-\d{2}\s*·/.test(l));
+  const listed = rows.map((l) => (l.match(/github:[A-Za-z0-9_-]+/) || [''])[0]).filter(Boolean);
+  const onlyList = listed.filter((x) => !revokedInReg.includes(x));
+  const onlyReg = revokedInReg.filter((x) => !listed.includes(x));
+  if (onlyList.length === 0 && onlyReg.length === 0) ok('撤回清单 ↔ registry 双向一致', rows.length + ' 条撤回');
+  else bad('撤回清单 ↔ registry 双向一致',
+    '清单有而 registry 无: ' + (onlyList.join(',') || '无') + ' | registry 有而清单无: ' + (onlyReg.join(',') || '无'));
+}
+
+// ---- 9: 未回应的申诉（需 GITHUB_TOKEN） ----
+const TK = process.env.GITHUB_TOKEN;
+if (TK && !argv.includes('--no-appeal')) {
+  try {
+    const r = await fetch('https://api.github.com/repos/1019496404-ux/-Recursive-Ontology--Research-/issues?labels=flag/appeal&state=all&per_page=100', {
+      headers: { Authorization: 'Bearer ' + TK, Accept: 'application/vnd.github+json', 'User-Agent': 'ros-check' },
+    });
+    const issues = await r.json();
+    if (Array.isArray(issues)) {
+      const stale = [];
+      for (const is of issues) {
+        const age = (Date.now() - new Date(is.created_at).getTime()) / 86400000;
+        if (age < 7) continue;
+        const cr = await fetch('https://api.github.com/repos/1019496404-ux/-Recursive-Ontology--Research-/issues/' + is.number + '/comments?per_page=100', {
+          headers: { Authorization: 'Bearer ' + TK, Accept: 'application/vnd.github+json', 'User-Agent': 'ros-check' },
+        });
+        const cms = await cr.json();
+        const replied = Array.isArray(cms) && cms.some((c) => c.user && c.user.login === '1019496404-ux');
+        if (!replied) stale.push('#' + is.number);
+      }
+      if (stale.length === 0) ok('申诉 7 日内已回应', issues.length + ' 条申诉');
+      else bad('申诉 7 日内已回应', '超期未回应: ' + stale.join(', '));
+    }
+  } catch (e) {
+    bad('申诉检查', String(e).slice(0, 60));
+  }
+} else {
+  results.push({ pass: true, name: '申诉 7 日内已回应', detail: '跳过（未设 GITHUB_TOKEN）' });
+}
+
+// ---- 10: 可选，Release 数 ----
 const TOKEN = process.env.GITHUB_TOKEN;
 if (TOKEN) {
   try {

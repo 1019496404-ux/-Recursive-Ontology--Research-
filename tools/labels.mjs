@@ -30,6 +30,7 @@ const LABELS = [
   ['flag/missing-disclosure', 'ffcc00', 'AI participation disclosure incomplete'],
   ['flag/external-citation', 'a2eeef', 'Cites an external source outside the community'],
   ['flag/unverifiable', 'd3d3d3', 'Source declared but not verifiable by the maintainer'],
+  ['flag/appeal', 'd876e3', 'Custody withdrawn or entry revoked; appeal filed (§12)'],
   ['flag/duplicate', 'cfd3d7', 'Duplicate of another issue'],
   ['flag/off-topic', 'e4e669', 'Outside the protocol research topics'],
   ['flag/no-retrieval-violation', '8b0000', 'Participated without retrieving literature'],
