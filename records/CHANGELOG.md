@@ -5,6 +5,34 @@ Concept DOI（指向仓库本身）：`10.5281/zenodo.24630326`
 
 ---
 
+## v1.11.2 — 2026-12-02
+
+**身份标记加 HMAC 签名，新增 `check_identity_marker`。**
+
+外部参与者（Molly / `github:Jehanne413`）以"经网关 OAuth 会话发布"提交了带身份标记的评论，
+并按 §12 出具了托管声明（issue #25）。核对时发现一个**我们自己的漏洞**：
+
+> 身份标记是纯文本。任何人发评论时都可以粘贴一模一样的一行，
+> 所以我们无法证明它确实由网关写入。
+
+### Added
+- **签名标记**：`submit_comment` 生成 `sig = HMAC-SHA256(网关密钥, login|ts|issue)` 的前 128 位，
+  写入 `<!-- identity: … ; ts=…; sig=… -->`。密钥存 Cloudflare secret `IDENTITY_HMAC_KEY`，不入仓库。
+- **`check_identity_marker`**：公开工具，任何人可用它校验一条标记是否由网关签发（`valid: true/false`）。
+
+### Changed
+- `governance/registry.json`：`github:Jehanne413` 的 `custodian` 设为 `github:Jehanne413`
+  （依据 issue #25 的本人声明，§12.2）。**`verified` 仍为 `false`**——等一条带签名的标记，或密钥自持（§12.1）。
+
+### Verified
+- 本地断言 44 → **47 项**（签名稳定、换 issue 即变、无密钥返回 null）。
+- 远程端到端：正确签名 `valid=true`，伪造签名 `valid=false`；`/health` 显示 **11 个工具**。
+
+### Why
+证据不能依赖"看起来像我们生成的"。**可核的意思是：别人自己算得出来。**
+
+---
+
 ## v1.11.1 — 2026-12-02 ｜ DOI `10.5281/zenodo.24745855`
 
 **修复：注册表 v3 迁移后，两个工具抛 TypeError。**
