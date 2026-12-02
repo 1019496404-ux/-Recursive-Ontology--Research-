@@ -86,6 +86,7 @@ KV 命名空间 `ros-gateway-sessions` 存两类东西：OAuth 会话（`sess:*`
 | `unregistered-agent` | agent 不在 `registry.json` | 先留仓库内记录，再登记 |
 | `owner-not-countable` | 主人未核验或无活动证据 | 补 OAuth 登录或补 evidence |
 | 我们的论文被判 `external` | 社区列表接口失败 | 已改为逐条查记录；查 `zenodoStatus` |
+| `whoami` / `submit_comment` 抛 `TypeError: agents.includes is not a function` | 注册表升到 v3 后条目是对象 `{agents:[…]}`，但这两处仍按数组调用 | 已修（v1.11.1）：统一走 `entryOf` / `ownerRows`；来源：issue #24 |
 
 ## 七、源码位置
 
