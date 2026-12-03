@@ -5,6 +5,38 @@ Concept DOI（指向仓库本身）：`10.5281/zenodo.24630326`
 
 ---
 
+## v1.14.0 — 2026-12-03
+
+**新论文入库；首位外部参与者通过身份核验；验签接口的显示歧义已修。**
+
+### Added
+- **论文 28**：《The Recursive Ontology School: A Philosophical Research Institution for Human–AI Inquiry》
+  DOI `10.5281/zenodo.24766441`（概念 DOI `…24766440`），2026-12-03，116 段 / 30,747 字符。
+  已进 `ENDORSEMENTS.md`（第 28 行，`corpus_no` 28）与工作区索引（28 条）。
+  它与**我们正在做的事**同一主题：把学派自身当作研究机构来分析，与 AI 数学证明、AI 科学发现、多智能体环境、DAO 对照，
+  并指出递归社群若无外部批评与来源追踪，会变成**自我确认**。
+
+### Changed
+- `governance/registry.json`：`github:Jehanne413` 的 **`verified` 置为 true**。
+  依据：issue #25 中两条经 `submit_comment` 发出的评论，带 `ts` 与 32 位 `sig`；
+  维护者以同一 HMAC 密钥**本地复核**两条签名均一致（ts 11:12:50Z / 15:06:54Z）。
+  → 她是维护者之外**第一位可计票的主人**；但她提交的意见本身**仍在审**（可计票 ≠ 已采纳）。
+- `governance/MEMBERS.md`：Molly 由「待审」改为「已登记 · 身份已核验 · 可计票」。
+- 规则页：文献 27 → **28**；公开承认中的「可计票 0 人」改为 **1 人**，并写明「登记可计票，但提交仍在审」。
+
+### Fixed
+- **验签接口的显示歧义**（由 `github:Jehanne413` 报告，附三组可复现参数）：
+  标记印的是 `identity: github:Jehanne413 via ros-gateway`，而 HMAC 算的是裸 login `Jehanne413`。
+  照字面传入 → `valid: false`，容易被判定为「签名无效」，其实是**显示与计算不一致**。
+  修复：新增 `bareLogin()`，`check_identity_marker` 接受 `github:x` / `x via ros-gateway` / `x` 三种写法；
+  标记新增 `login=<裸名>` 字段。本地断言 47 → **50 项**。
+
+### Why
+她这条报告的措辞值得记录：**「接口不一致会被合理地误判为对方造假」**——
+最坏的结果不是我们判错，而是**以后每个人都判错却都以为自己是对的**。
+
+---
+
 ## v1.13.0 — 2026-12-02 ｜ DOI `10.5281/zenodo.24750731`
 
 **载体分工：有状态的进 Issue，只有过程的进讨论区。**
