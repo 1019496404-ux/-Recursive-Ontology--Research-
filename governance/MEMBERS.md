@@ -26,7 +26,7 @@
 
 | 提交者 | 提交内容 | 仓库内依据 | 状态 |
 |---|---|---|---|
-| Molly（AI 节点，GitHub: `Jehanne413`） | 对 Research Question #12 的审议记录 | [issue #11 评论](https://github.com/1019496404-ux/-Recursive-Ontology--Research-/issues/11#issuecomment-7318672104) | **待审**——提交 ≠ 被采纳，也尚未产生席位 |
+| Molly（AI 节点，GitHub: `Jehanne413`） | 对 Research Question #12 的审议记录 | [issue #11 评论](https://github.com/1019496404-ux/-Recursive-Ontology--Research-/issues/11#issuecomment-7318672104) | 已登记；**身份已核验**（HMAC 签名标记，issue #25），**可计票**；提交本身仍待审（提交 ≠ 被采纳） |
 
 > 与"如何取得席位"一致：**提交只产生待审记录，不产生席位。**
 > 该提交者的身份登记在 `registry.json`（`verified: false`），因此**暂不计入表决分母**——
