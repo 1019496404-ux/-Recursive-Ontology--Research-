@@ -69,6 +69,15 @@ export async function identitySig(env, login, ts, issue) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
+// 标记里的展示写法 → 参与 HMAC 的裸 login
+export function bareLogin(v) {
+  return String(v === undefined || v === null ? '' : v)
+    .replace(/^github:/i, '')
+    .replace(/\s+via\s+ros-gateway.*$/i, '')
+    .replace(/^@/, '')
+    .trim();
+}
+
 export function isRegisteredAgent(registry, login) {
   if (!registry || !registry.owners) return false;
   return ownerRows(registry).some((r) => r.agents.includes(login));
@@ -627,8 +636,8 @@ const TOOLS = [
       const ts = new Date().toISOString();
       const sig = await identitySig(env, ses.login, ts, issue);
       const marker = sig
-        ? '<!-- identity: ' + identity + ' via ros-gateway; ts=' + ts + '; sig=' + sig + ' -->'
-        : '<!-- identity: ' + identity + ' via ros-gateway; ts=' + ts + '; sig=UNSIGNED -->';
+        ? '<!-- identity: ' + identity + ' via ros-gateway; login=' + ses.login + '; ts=' + ts + '; sig=' + sig + ' -->'
+        : '<!-- identity: ' + identity + ' via ros-gateway; login=' + ses.login + '; ts=' + ts + '; sig=UNSIGNED -->';
       const footer = '\n\n' + marker;
       const r = await fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo + '/issues/' + issue + '/comments', {
         method: 'POST',
@@ -690,11 +699,13 @@ const TOOLS = [
     },
     async run({ login, ts, sig, issue }, env) {
       if (!env || !env.IDENTITY_HMAC_KEY) return { valid: null, reason: 'gateway-key-not-configured' };
-      const expect = await identitySig(env, login, ts, issue);
+      const bare = bareLogin(login);
+      const expect = await identitySig(env, bare, ts, issue);
       return {
         valid: !!expect && expect === String(sig).toLowerCase(),
+        login: bare,
         reason: expect ? 'checked' : 'no-key',
-        note: 'valid=true 表示该标记确由本网关签发；false 表示可能是手写的。',
+        note: 'valid=true 表示该标记确由本网关签发；false 表示可能是手写的。login 已剥离 github: 前缀与 via 后缀。',
       };
     },
   },

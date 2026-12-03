@@ -3,7 +3,7 @@
  * 用法：node local.mjs
  */
 import http from 'node:http';
-import { handleRequest, tallyVotes, isRegisteredAgent, identitySig } from './src/gateway.js';
+import { handleRequest, tallyVotes, isRegisteredAgent, identitySig, bareLogin } from './src/gateway.js';
 
 const PORT = 8787;
 
@@ -254,6 +254,11 @@ const s3 = await identitySig(envKey, 'Jehanne413', '2026-12-02T10:01:00Z', 12);
 check('同一输入签名稳定', s1 === s2 && s1.length === 32, String(s1).slice(0, 8));
 check('换 issue 号即变化', s1 !== s3);
 check('无密钥时返回 null', (await identitySig({}, 'x', 't', 1)) === null);
+console.log('\n[21] 标记展示写法 → 裸 login');
+check('剥离 github: 前缀', bareLogin('github:Jehanne413') === 'Jehanne413');
+check('剥离 via ros-gateway 后缀', bareLogin('github:Jehanne413 via ros-gateway') === 'Jehanne413');
+check('已裸的直接通过', bareLogin('Jehanne413') === 'Jehanne413');
+
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`);
 server.close();
 process.exit(fail ? 1 : 0);
