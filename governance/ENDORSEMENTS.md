@@ -72,6 +72,7 @@
 | 26 | 25 | `10.5281/zenodo.24532363` | The Political Decomposition of the Final Instrument | provisional |
 | 27 | 26 | `10.5281/zenodo.24588887` | The Recursive Ontology School: A Founding Proposal | provisional |
 | 28 | 28 | `10.5281/zenodo.24766441` | The Recursive Ontology School: A Philosophical Research Institution for Human–AI Inquiry | provisional |
+| 29 | 29 | `10.5281/zenodo.24768490` | The Archive That Studies Itself: Recursive Institutional Generation in the Recursive Ontology School | provisional |
 
 > 说明：上表 27 条含创始提案（`24588887`）。条数与社区全部记录（**28 条**）之差为 1 条音视频记录；该 28 条的登记表为**内部文件，不随仓库公开**，
 > 它不是论文，故不列入背书。
