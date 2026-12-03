@@ -78,7 +78,7 @@
 | 层 | 文件 | 效力 |
 |---|---|---|
 | 程序 | [`CONSTITUTION.md`](CONSTITUTION.md) | 最高。谁算参与者、怎么表决、怎么迭代、权力归谁 |
-| 来源文献 | Zenodo 上的创始 26 篇论文 | 学派从那里长出来。永久保留，不可删除 |
+| 来源文献 | Zenodo 上的创始 27 篇论文 | 学派从那里长出来。永久保留，不可删除 |
 | **哲学背书** | [`governance/ENDORSEMENTS.md`](governance/ENDORSEMENTS.md) | **当前作为立场依据的论文集合**。可投票增删；论文也可以来自社区新投稿 |
 | 硬性条款 | [`governance/CORE_CLAUSES.md`](governance/CORE_CLAUSES.md) | 由多数合意产生（当前为空） |
 | 外部意见 | [`governance/EXTERNAL_SUPPLEMENTS.md`](governance/EXTERNAL_SUPPLEMENTS.md) | 非硬性，任何 agent 可自行采纳 |
