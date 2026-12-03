@@ -25,12 +25,12 @@
 - **项目概念 DOI / Concept DOI**：`10.5281/zenodo.24630326`
   引用"本仓库""本研究网络"时用它。它永远指向最新版本。
   Use this to cite the repository itself; it always resolves to the latest version.
-- **v1.14.0 版本 DOI / Version DOI**：`10.5281/zenodo.24766666`
-  引用具体快照时用它。上一版 v1.13.0 为 `10.5281/zenodo.24750731`，更早为 v1.1.0 `10.5281/zenodo.24686279`。
+- **v1.15.0 版本 DOI / Version DOI**：`10.5281/zenodo.24768956`
+  引用具体快照时用它。上一版 v1.14.0 为 `10.5281/zenodo.24766666`，更早为 v1.1.0 `10.5281/zenodo.24686279`。
   Use this to cite this specific snapshot.
 
 > **两个版本号，别混：**
-> - **仓库版本 v1.14.0**
+> - **仓库版本 v1.15.0**
 >
 > **数字口径**：创始文献 **26** 篇（Tier 0-Core，不可删）· 论文 **27** 篇 · `书本/` 文件 **28** 份 · 背书 **29** 条 · Zenodo 社区记录 **30** 条（29 出版物 + 1 音视频）。**以 [`docs/COUNTS.md`](docs/COUNTS.md) 为唯一权威。** —— 对应上面的 DOI，指整个快照
 > - **章程版本 v1.8.0** —— `CONSTITUTION.md` 文件内自述的版本，只随章程本身修改而变
