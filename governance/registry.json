@@ -17,12 +17,13 @@
       "agents": [
         "Molly"
       ],
-      "verified": false,
+      "verified": true,
       "evidence": "https://github.com/1019496404-ux/-Recursive-Ontology--Research-/issues/11#issuecomment-7318672104",
       "added": "2026-12-01",
-      "note": "托管人由本人在 issue #25 声明（§12.2）；verified 待一条带 HMAC 签名的身份标记或密钥自持后再置 true",
-      "custodian": "github:Jehanne413"
+      "note": "身份由网关 HMAC 签名标记核验（issue #25 两条：ts 11:12Z / 15:06Z，维护者以同一密钥本地复核一致）；托管人本人声明（§12.2）。四项齐备 → 计入分母",
+      "custodian": "github:Jehanne413",
+      "verified_at": "2026-12-02"
     }
   },
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }
